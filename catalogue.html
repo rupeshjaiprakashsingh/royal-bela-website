@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Printable Retail & Wholesale Product Catalogue for Royal Bela (Mfg. & Mktd. By Dataar Enterprises, Kalyan)." />
+  <title>Royal Bela — Printable Factory Catalogue | Dataar Enterprises</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23c82d65'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e5c473' stroke-width='1.5'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='12' fill='%23ffffff'%3ERB%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    body {
+      background-color: #f7f1f3;
+    }
+
+    .cat-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--plum-deep);
+      color: #ffffff;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--plum-border);
+    }
+
+    .cat-toolbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cat-toolbar-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: rgba(255, 240, 244, 0.92);
+    }
+
+    .cat-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cat-sheet {
+      max-width: 960px;
+      margin: 28px auto 48px;
+      background-color: #ffffff;
+      border: 1px solid var(--rose-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-subtle);
+      padding: 36px 40px 40px;
+    }
+
+    .cat-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--rose-primary);
+    }
+
+    .cat-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cat-brand img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+      align-self: flex-start;
+    }
+
+    .cat-brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+    }
+
+    .cat-contact {
+      text-align: right;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .cat-contact strong {
+      color: var(--text-primary);
+    }
+
+    .cat-section-title {
+      margin-top: 28px;
+      margin-bottom: 14px;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      border-bottom: 1px solid var(--rose-border);
+      padding-bottom: 6px;
+    }
+
+    .cat-product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cat-product-card {
+      border: 1px solid var(--rose-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #ffffff;
+      break-inside: avoid;
+    }
+
+    .cat-product-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background-color: var(--surface-image);
+    }
+
+    .cat-product-body {
+      padding: 14px 14px 16px;
+    }
+
+    .cat-product-grade {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose-primary);
+    }
+
+    .cat-product-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .cat-product-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .cat-product-price {
+      font-weight: 700;
+      color: var(--rose-dark);
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    .cat-product-specs {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cat-factory-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      break-inside: avoid;
+    }
+
+    .cat-factory-strip figure {
+      border: 1px solid var(--rose-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-soft);
+    }
+
+    .cat-factory-strip img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .cat-factory-strip figcaption {
+      padding: 7px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .cat-footer-note {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rose-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 780px) {
+      .cat-sheet {
+        margin: 16px;
+        padding: 22px 18px;
+      }
+
+      .cat-contact {
+        text-align: left;
+      }
+
+      .cat-product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cat-factory-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+
+      .cat-toolbar {
+        display: none !important;
+      }
+
+      .cat-sheet {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cat-toolbar">
+    <div class="container cat-toolbar-inner">
+      <span class="cat-toolbar-title">Royal Bela &mdash; Official Direct-Factory Product Catalogue (Print / Save as PDF)</span>
+      <div class="cat-toolbar-actions">
+        <a href="index.html" class="btn btn--ghost btn--sm">&larr; Back to Website</a>
+        <button type="button" class="btn btn--primary btn--sm" id="print-catalogue-btn">Print / Save PDF</button>
+        <a
+          href="https://wa.me/918007864137?text=Hello%20Royal%20Bela%2C%20I%20reviewed%20your%20product%20catalogue%20and%20would%20like%20wholesale%2Fretail%20rates."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp btn--sm"
+        >
+          WhatsApp +91 80078 64137
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="cat-sheet">
+    <header class="cat-header">
+      <div class="cat-brand">
+        <img src="assets/images/royal-bela-logo.png" alt="Royal Bela — Comfortable feelings..." width="409" height="140" />
+        <span class="cat-brand-sub">Direct Women&rsquo;s Bra Manufacturer &middot; Made in India</span>
+      </div>
+      <div class="cat-contact">
+        <div><strong>Mfg. &amp; Mktd. By: Dataar Enterprises</strong></div>
+        <div>Shree Samarth Complex B-208, Adiwali, Kalyan - 421306</div>
+        <div>WhatsApp / Phone: <strong>+91 80078 64137</strong></div>
+        <div>Email: <strong>rrroyalbela1137@gmail.com</strong></div>
+      </div>
+    </header>
+
+    <section aria-labelledby="cat-products-heading">
+      <h1 id="cat-products-heading" class="cat-section-title">In-House Manufactured Bra Range</h1>
+      <div class="cat-product-grid" id="catalogue-product-grid"></div>
+    </section>
+
+    <section aria-labelledby="cat-size-heading">
+      <h2 id="cat-size-heading" class="cat-section-title">Official Royal Bela Size Chart (S &ndash; XXXL)</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table spec-table--centered">
+          <thead>
+            <tr>
+              <th scope="col">SIZE</th>
+              <th scope="col">S</th>
+              <th scope="col">M</th>
+              <th scope="col">L</th>
+              <th scope="col">XL</th>
+              <th scope="col">XXL</th>
+              <th scope="col">XXXL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">CM</th>
+              <td>75</td>
+              <td>80</td>
+              <td>85</td>
+              <td>90</td>
+              <td>95</td>
+              <td>100</td>
+            </tr>
+            <tr>
+              <th scope="row">INCH</th>
+              <td><strong>30</strong></td>
+              <td><strong>32</strong></td>
+              <td><strong>34</strong></td>
+              <td><strong>36</strong></td>
+              <td><strong>38</strong></td>
+              <td><strong>40</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="wash-care-strip">
+        <strong>Washing Instructions:</strong> Wash dark colours separately &middot; Avoid pressing on elastic &middot; Wash in water not to exceed 40&deg;C &middot; Tumble dry.
+      </p>
+    </section>
+
+    <section aria-labelledby="cat-factory-heading">
+      <h2 id="cat-factory-heading" class="cat-section-title">Inside the Royal Bela Stitching Unit</h2>
+      <div class="cat-factory-strip">
+        <figure>
+          <img src="assets/images/manufacturing/factory-juki-machine.jpg" alt="JUKI LZ-1286 Zig-Zag Unit" width="800" height="600" />
+          <figcaption>JUKI LZ-1286 Zig-Zag Unit</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/manufacturing/factory-flatlock-unit.jpg" alt="Multi-Needle Flatlock Station" width="800" height="600" />
+          <figcaption>Multi-Needle Flatlock Station</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/manufacturing/factory-zoje-digital.jpg" alt="ZOJE Digital Stitching Line" width="800" height="600" />
+          <figcaption>ZOJE Digital Stitching Line</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/manufacturing/factory-box-finishing.jpg" alt="Finishing and Royal Bela Box Packing" width="800" height="600" />
+          <figcaption>QC &amp; Royal Bela Box Packing</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="cat-footer-note">
+      <span>Materials: Shree Balaji Fabrics &amp; GINZA 1st-Quality Elastics &middot; 6 Colours per Style &middot; Sporty Ready Stock &amp; Printed Bulk Made-to-Order</span>
+      <span>&copy; 2026 Royal Bela (Dataar Enterprises) &middot; Made in India</span>
+    </footer>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById("catalogue-product-grid");
+      const list = Array.isArray(window.ROYAL_BELA_PRODUCTS) ? window.ROYAL_BELA_PRODUCTS : [];
+      if (grid) {
+        list.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "cat-product-card";
+          card.innerHTML =
+            '<img src="' + item.image + '" alt="' + item.alt + '" width="800" height="600" />' +
+            '<div class="cat-product-body">' +
+            '<p class="cat-product-grade">' + item.grade + " &middot; " + item.shadeName + "</p>" +
+            '<div class="cat-product-head"><h3>' + item.name + '</h3><span class="cat-product-price">' + item.priceFormatted + "</span></div>" +
+            '<div class="cat-product-specs">' +
+            "<div><strong>Fabric:</strong> " + item.specs.fabric + "</div>" +
+            "<div><strong>Support:</strong> " + item.specs.support + "</div>" +
+            "<div><strong>Sizes:</strong> " + item.sizeSummary + "</div>" +
+            "<div><strong>Packing:</strong> " + item.specs.packing + "</div>" +
+            "</div>" +
+            "</div>";
+          grid.appendChild(card);
+        });
+      }
+      const printBtn = document.getElementById("print-catalogue-btn");
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          window.print();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
