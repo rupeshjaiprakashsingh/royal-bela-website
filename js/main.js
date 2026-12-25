@@ -55,6 +55,7 @@
   const modalPrice = document.getElementById("modal-product-price");
   const modalDesc = document.getElementById("modal-product-desc");
   const modalSpecGrid = document.getElementById("modal-spec-grid");
+  const modalShades = document.getElementById("modal-product-shades");
   const modalSizes = document.getElementById("modal-product-sizes");
   const modalHighlights = document.getElementById("modal-product-highlights");
   const modalCare = document.getElementById("modal-product-care");
@@ -130,14 +131,15 @@
       .replace(/"/g, "&quot;");
   }
 
-  function buildProductWhatsAppUrl(product) {
+  function buildProductWhatsAppUrl(product, chosenShade) {
+    const shadeText = chosenShade || product.shadeName;
     const msg =
       "Hello Royal Bela, I would like retail/wholesale rate and size availability for " +
       product.name +
       " (" +
       product.grade +
-      ", " +
-      product.shadeName +
+      ", Shade: " +
+      shadeText +
       ", " +
       product.priceFormatted +
       ").";
@@ -187,6 +189,24 @@
       })
       .join("");
 
+    const shadesList = Array.isArray(product.availableShades)
+      ? product.availableShades
+      : [{ name: product.shadeName, hex: product.swatchHex }];
+    const swatchesHtml =
+      '<div class="product-swatch-row" aria-label="6 available colour shades">' +
+      shadesList
+        .map(function (sh) {
+          return (
+            '<span class="product-swatch" style="background-color:' +
+            escapeHtml(sh.hex) +
+            '" title="' +
+            escapeHtml(sh.name) +
+            '"></span>'
+          );
+        })
+        .join("") +
+      '<span class="product-swatch-count">6 Shades</span></div>';
+
     const waUrl = buildProductWhatsAppUrl(product);
 
     article.innerHTML =
@@ -212,11 +232,6 @@
       "</p>" +
       '<span class="stock-pill">&#10003; Ready Stock</span>' +
       "</div>" +
-      '<span class="product-swatch" style="background-color:' +
-      escapeHtml(product.swatchHex) +
-      '" title="Shade: ' +
-      escapeHtml(product.shadeName) +
-      '"></span>' +
       "</div>" +
       '<div class="product-head-row">' +
       '<h3 class="product-name">' +
@@ -225,6 +240,9 @@
       '<p class="product-price">' +
       escapeHtml(product.priceFormatted) +
       "</p>" +
+      "</div>" +
+      '<div style="margin-top:8px">' +
+      swatchesHtml +
       "</div>" +
       '<div class="product-spec-box">' +
       '<div class="product-spec-row"><span>Fabric &amp; GSM</span><span>' +
@@ -357,6 +375,39 @@
       chip.textContent = size;
       modalSizes.appendChild(chip);
     });
+
+    if (modalShades) {
+      modalShades.innerHTML = "";
+      const shades = Array.isArray(product.availableShades)
+        ? product.availableShades
+        : [{ name: product.shadeName, hex: product.swatchHex }];
+
+      shades.forEach(function (sh, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "modal-shade-btn" + (idx === 0 ? " is-selected" : "");
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", idx === 0 ? "true" : "false");
+        btn.innerHTML =
+          '<span class="modal-shade-dot" style="background:' +
+          escapeHtml(sh.hex) +
+          '"></span>' +
+          escapeHtml(sh.name);
+        btn.addEventListener("click", function () {
+          modalShades.querySelectorAll(".modal-shade-btn").forEach(function (el) {
+            el.classList.remove("is-selected");
+            el.setAttribute("aria-checked", "false");
+          });
+          btn.classList.add("is-selected");
+          btn.setAttribute("aria-checked", "true");
+          modalGrade.textContent = product.grade + " · " + sh.name;
+          if (modalEnquireBtn) {
+            modalEnquireBtn.href = buildProductWhatsAppUrl(product, sh.name);
+          }
+        });
+        modalShades.appendChild(btn);
+      });
+    }
 
     modalHighlights.innerHTML = "";
     product.highlights.forEach(function (point) {
@@ -584,6 +635,27 @@
     });
   }
 
+  // Quick-Tap Size Chips in WhatsApp Quote Form
+  const quoteSizeChipBtns = document.querySelectorAll(".q-chip");
+  quoteSizeChipBtns.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      const isAssorted = chip.getAttribute("data-quote-size") === "Assorted S–XXXL Mix";
+      if (isAssorted) {
+        quoteSizeChipBtns.forEach(function (c) {
+          c.classList.remove("is-active");
+        });
+        chip.classList.add("is-active");
+      } else {
+        quoteSizeChipBtns.forEach(function (c) {
+          if (c.getAttribute("data-quote-size") === "Assorted S–XXXL Mix") {
+            c.classList.remove("is-active");
+          }
+        });
+        chip.classList.toggle("is-active");
+      }
+    });
+  });
+
   // Instant WhatsApp Quote Form (Static Client-Side Message Builder)
   if (quoteForm) {
     quoteForm.addEventListener("submit", function (event) {
@@ -592,6 +664,9 @@
       const typeVal = quoteType ? quoteType.value : "Retail / Personal Order";
       const gradeVal = quoteGrade ? quoteGrade.value : "All Quality Grades & Price Sheet";
       const notesVal = quoteNotes ? quoteNotes.value.trim() : "";
+      const selectedSizes = Array.from(document.querySelectorAll(".q-chip.is-active")).map(function (c) {
+        return c.getAttribute("data-quote-size");
+      });
 
       const lines = [
         "Hello Royal Bela,",
@@ -602,8 +677,11 @@
       if (nameVal) {
         lines.splice(2, 0, "- Name / Store: " + nameVal);
       }
+      if (selectedSizes.length) {
+        lines.push("- Selected Sizes: " + selectedSizes.join(", "));
+      }
       if (notesVal) {
-        lines.push("- Sizes / Qty: " + notesVal);
+        lines.push("- Qty / Notes: " + notesVal);
       }
 
       const url =
@@ -613,6 +691,93 @@
         quoteFormNote.textContent = "Opening WhatsApp enquiry to +91 70384 42143...";
       }
       window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  // ==================== FACTORY PHOTO ZOOM LIGHTBOX ====================
+
+  const lightbox = document.getElementById("photo-lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxCounter = document.getElementById("lightbox-counter");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+  const zoomTriggers = Array.from(document.querySelectorAll(".zoomable-trigger"));
+  let currentLightboxIdx = 0;
+
+  function renderLightbox(index) {
+    if (!zoomTriggers.length || !lightbox) return;
+    currentLightboxIdx = (index + zoomTriggers.length) % zoomTriggers.length;
+    const item = zoomTriggers[currentLightboxIdx];
+    lightboxImg.src = item.getAttribute("data-lightbox-src") || "";
+    lightboxImg.alt = item.getAttribute("data-lightbox-title") || "Royal Bela factory photo";
+    lightboxTitle.textContent = item.getAttribute("data-lightbox-title") || "";
+    lightboxCaption.textContent = item.getAttribute("data-lightbox-caption") || "";
+    if (lightboxCounter) {
+      lightboxCounter.textContent = currentLightboxIdx + 1 + " / " + zoomTriggers.length;
+    }
+  }
+
+  function openLightbox(index) {
+    if (!lightbox) return;
+    lastFocusedElement = document.activeElement;
+    renderLightbox(index);
+    lightbox.hidden = false;
+    document.body.classList.add("modal-open");
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+    }
+  }
+
+  zoomTriggers.forEach(function (trigger, idx) {
+    trigger.addEventListener("click", function () {
+      openLightbox(idx);
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", function () {
+      renderLightbox(currentLightboxIdx - 1);
+    });
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener("click", function () {
+      renderLightbox(currentLightboxIdx + 1);
+    });
+  }
+  if (lightbox) {
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+  }
+
+  // Subtle Scroll Reveal Polish
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revealEls = document.querySelectorAll(".reveal-on-scroll");
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove("is-pending");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealEls.forEach(function (el) {
+      el.classList.add("is-pending");
+      observer.observe(el);
     });
   }
 
@@ -636,6 +801,16 @@
   }
 
   document.addEventListener("keydown", function (event) {
+    if (lightbox && !lightbox.hidden) {
+      if (event.key === "Escape") {
+        closeLightbox();
+      } else if (event.key === "ArrowLeft") {
+        renderLightbox(currentLightboxIdx - 1);
+      } else if (event.key === "ArrowRight") {
+        renderLightbox(currentLightboxIdx + 1);
+      }
+      return;
+    }
     if (event.key !== "Escape") return;
     if (productModal && !productModal.hidden) {
       closeProductModal();
