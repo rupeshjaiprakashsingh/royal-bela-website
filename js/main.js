@@ -12,7 +12,7 @@
   "use strict";
 
   const products = Array.isArray(window.ROYAL_BELA_PRODUCTS) ? window.ROYAL_BELA_PRODUCTS : [];
-  const WHATSAPP_NUMBER = "918007864137";
+  const WHATSAPP_NUMBER = "917038442143";
 
   let activeGrade = "All";
   let searchQuery = "";
@@ -110,7 +110,7 @@
       title: "Terms & Conditions",
       paragraphs: [
         "All product specifications, sample INR (₹) pricing, and garment photographs displayed on this website represent Royal Bela in-house manufactured bra ranges for catalog showcase purposes.",
-        "Shade availability, retail box pack ratios, and wholesale rate cards may vary by seasonal fabric lot. Please contact our factory desk directly via WhatsApp (+91 80078 64137) to confirm current stock and bulk pricing."
+        "Shade availability, retail box pack ratios, and wholesale rate cards may vary by seasonal fabric lot. Please contact our factory desk directly via WhatsApp (+91 70384 42143) to confirm current stock and bulk pricing."
       ]
     },
     instagram: {
@@ -610,7 +610,7 @@
         "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
 
       if (quoteFormNote) {
-        quoteFormNote.textContent = "Opening WhatsApp enquiry to +91 80078 64137...";
+        quoteFormNote.textContent = "Opening WhatsApp enquiry to +91 70384 42143...";
       }
       window.open(url, "_blank", "noopener,noreferrer");
     });

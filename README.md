@@ -7,7 +7,7 @@ Static, lightweight brand and factory showcase website for **Royal Bela** (*Comf
 - Genuine in-house bra product catalog (`js/products.js`) featuring **Shree Balaji** combed cotton-lycra fabrics, **GINZA 1st-Quality** elastics, **6 colour options per style**, ready-stock **Sporty Comfort** bras, and made-to-order **Floral Printed** bulk lots.
 - Interactive **Shade Switcher** hero slider, live product search, grade filters, and **Quick Size Finder** matching official **Royal Bela** box sizing (`S` to `XXXL` · `75–100 cm` · `30–40 inch`).
 - 6-step **From Raw Material to Finished Bra** visual journey and **Inside Our Kalyan Manufacturing Unit** (JUKI, ZOJE, multi-needle flatlock, and branded Royal Bela box packing) gallery.
-- **Visit Our Kalyan Factory** card with Google Maps directions, one-click address copy, and pre-filled **WhatsApp Enquiry** integration (`+91 80078 64137`).
+- **Visit Our Kalyan Factory** card with Google Maps directions, one-click address copy, and pre-filled **WhatsApp Enquiry** integration (`+91 70384 42143`).
 - Printable / save-as-PDF wholesale & retail catalogue (`catalogue.html`).
 
 ## Project Structure

@@ -1,5 +1,6 @@
-# Exclude unoptimized raw source photos and videos (optimized assets live in assets/images/)
+# Exclude unoptimized raw source photos, videos, and private legal/business documents
 images/
+documents/
 
 # OS & editor clutter
 .DS_Store
