@@ -50,6 +50,9 @@
   const modalEnquireBtn = document.getElementById("modal-enquire-btn");
   const modalImage = document.getElementById("modal-product-image");
   const modalPhotoNote = document.getElementById("modal-photo-note");
+  const modalViewToggle = document.getElementById("modal-view-toggle");
+  const modalViewBtns = document.querySelectorAll("[data-modal-view]");
+  let activeModalProduct = null;
   const modalGrade = document.getElementById("modal-product-grade");
   const modalTitle = document.getElementById("modal-product-title");
   const modalPrice = document.getElementById("modal-product-price");
@@ -80,22 +83,32 @@
     All: {
       title: "Our Bra Collection",
       subtitle:
-        "Actual garment samples from the Royal Bela stitching unit—inspect GSM specs, available sizes, or tap WhatsApp for instant retail and wholesale rates."
+        "All 6 in-house manufactured Royal Bela bra styles—Wide-Strap Sporty, 190 GSM Side-Support, Classic Seamed Cotton, Smooth T-Shirt, and Floral Printed bulk lots."
     },
     "Wide-Strap Comfort": {
-      title: "Wide-Strap Comfort Grade",
+      title: "Wide-Strap Sporty Comfort",
       subtitle:
-        "Our flagship 180 GSM cotton-lycra bra with cushioned wide straps, double-needle flat seams, and soft ribbed underband."
-    },
-    "Colorfast Daily": {
-      title: "Colorfast Daily Grade",
-      subtitle:
-        "Dependable everyday breathable cotton-lycra crafted to hold its rich color and soft elastic fit wash after wash."
+        "Our flagship 180 GSM cotton-lycra Sporty bra with cushioned wide straps, double-needle flat seams, and soft ribbed underband."
     },
     "Reinforced Side-Support": {
-      title: "Reinforced Side-Support Grade",
+      title: "Reinforced 190 GSM Side-Support",
       subtitle:
         "Upgraded 190 GSM cotton-lycra with structured diagonal side-panel stitching for fuller wire-free shaping."
+    },
+    "Classic Seamed Daily": {
+      title: "Classic Seamed Everyday Cotton",
+      subtitle:
+        "Cross-cup seamed cotton bras with a wide soft underband and front-adjustable straps—available in 6 solid shades including Royal Blue & Coral Red."
+    },
+    "Smooth Seamless T-Shirt": {
+      title: "Smooth Seamless T-Shirt Grade",
+      subtitle:
+        "Zero-seam moulded soft cotton-lycra cups for invisible wear under fitted kurtis and tees—offered in 6 shades including Dusty Rose, Berry & Mocha."
+    },
+    "Floral Printed (Bulk MTO)": {
+      title: "Floral Printed Everyday Range",
+      subtitle:
+        "Breathable Shree Balaji printed cotton bras in 6 floral shades—stitched fresh against confirmed bulk wholesale orders."
     }
   };
 
@@ -192,6 +205,10 @@
     const shadesList = Array.isArray(product.availableShades)
       ? product.availableShades
       : [{ name: product.shadeName, hex: product.swatchHex }];
+    const badgeText = product.stockBadge || "✓ Ready Stock";
+    const badgeClass = product.stockType === "mto" ? "stock-pill stock-pill--mto" : "stock-pill";
+    const swatchCountLabel = product.stockType === "mto" ? "6 Prints" : "6 Shades";
+
     const swatchesHtml =
       '<div class="product-swatch-row" aria-label="6 available colour shades">' +
       shadesList
@@ -205,7 +222,9 @@
           );
         })
         .join("") +
-      '<span class="product-swatch-count">6 Shades</span></div>';
+      '<span class="product-swatch-count">' +
+      swatchCountLabel +
+      "</span></div>";
 
     const waUrl = buildProductWhatsAppUrl(product);
 
@@ -219,7 +238,7 @@
       product.image +
       '" alt="' +
       escapeHtml(product.alt) +
-      '" width="800" height="600" loading="lazy" />' +
+      '" width="1000" height="750" loading="lazy" />' +
       '<span class="product-tag">' +
       escapeHtml(product.tag) +
       "</span>" +
@@ -230,7 +249,11 @@
       '<p class="product-category">' +
       escapeHtml(product.grade) +
       "</p>" +
-      '<span class="stock-pill">&#10003; Ready Stock</span>' +
+      '<span class="' +
+      badgeClass +
+      '">' +
+      escapeHtml(badgeText) +
+      "</span>" +
       "</div>" +
       "</div>" +
       '<div class="product-head-row">' +
@@ -343,6 +366,31 @@
 
   // ==================== MODALS ====================
 
+  function setModalPhotoView(mode) {
+    if (!activeModalProduct || !modalImage) return;
+    const isReal = mode === "real" && activeModalProduct.realImage;
+    modalImage.src = isReal ? activeModalProduct.realImage : activeModalProduct.image;
+    modalImage.alt = isReal
+      ? activeModalProduct.name + " — Actual Royal Bela Kalyan Workshop Sample"
+      : activeModalProduct.alt;
+    if (modalPhotoNote) {
+      modalPhotoNote.textContent = isReal
+        ? activeModalProduct.realPhotoNote || "100% Actual Kalyan Workshop Garment Sample"
+        : activeModalProduct.photoNote || "Studio Model Fit View";
+    }
+    modalViewBtns.forEach(function (btn) {
+      const selected = btn.getAttribute("data-modal-view") === (isReal ? "real" : "model");
+      btn.classList.toggle("is-active", selected);
+      btn.setAttribute("aria-selected", selected ? "true" : "false");
+    });
+  }
+
+  modalViewBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setModalPhotoView(btn.getAttribute("data-modal-view"));
+    });
+  });
+
   function openProductModal(productId) {
     const product = products.find(function (item) {
       return item.id === productId;
@@ -350,12 +398,12 @@
     if (!product || !productModal) return;
 
     lastFocusedElement = document.activeElement;
+    activeModalProduct = product;
 
-    modalImage.src = product.image;
-    modalImage.alt = product.alt;
-    if (modalPhotoNote) {
-      modalPhotoNote.textContent = product.photoNote || "Actual Royal Bela Workshop Sample";
+    if (modalViewToggle) {
+      modalViewToggle.hidden = !product.realImage;
     }
+    setModalPhotoView("model");
     modalGrade.textContent = product.grade + " · " + product.shadeName;
     modalTitle.textContent = product.name;
     modalPrice.textContent = product.priceFormatted;

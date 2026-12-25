@@ -1139,7 +1139,8 @@ ol {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.03) saturate(1.04);
+  object-position: center 16%;
+  filter: contrast(1.02) saturate(1.03);
 }
 
 .hero-slide-badge {
@@ -1255,11 +1256,10 @@ ol {
 
 .slider-footer {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 18px;
+  gap: 12px;
+  padding: 11px 16px;
   background-color: var(--bg-soft);
   border-top: 1px solid #f2e1e8;
 }
@@ -1267,18 +1267,18 @@ ol {
 .shade-switcher {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .shade-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
+  gap: 5px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--rose-border-strong);
   background-color: var(--bg-white);
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   font-weight: 600;
   color: var(--text-secondary);
   transition: border-color var(--transition), background-color var(--transition), color var(--transition);
@@ -1308,6 +1308,8 @@ ol {
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ==================== RUBY-PLUM & GOLD KPI BAND ==================== */
@@ -1346,6 +1348,251 @@ ol {
   font-size: 0.79rem;
   font-weight: 500;
   color: rgba(255, 242, 246, 0.84);
+}
+
+/* ==================== MADE IN INDIA PRIDE BANNER ==================== */
+
+.mii-band {
+  background-color: var(--bg-ivory);
+  padding-top: 34px;
+}
+
+.mii-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 30px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #fffdf9 0%, #fff7f9 55%, #fbf4e6 100%);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 12px 32px rgba(50, 12, 28, 0.08);
+  overflow: hidden;
+}
+
+.mii-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(
+    90deg,
+    #ff9933 0%,
+    #ff9933 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%,
+    #138808 100%
+  );
+}
+
+.mii-lion-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+}
+
+.mii-lion-img {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(38, 23, 29, 0.14));
+  transition: transform 0.45s var(--ease-luxury);
+}
+
+.mii-lion-caption {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--plum-deep);
+  padding-top: 3px;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, #ff9933 0 33%, #d6cbbd 33% 66%, #138808 66% 100%) 1;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.mii-card:hover .mii-lion-img {
+  transform: scale(1.04) translateX(3px);
+}
+
+.mii-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.mii-tricolor-bar {
+  display: inline-block;
+  width: 24px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9933 0 33%, #d8d0c8 33% 66%, #138808 66% 100%);
+}
+
+.mii-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rose-dark);
+}
+
+.mii-title {
+  margin-top: 5px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--plum-deep);
+}
+
+.mii-tagline {
+  margin-top: 6px;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.mii-seal-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding-left: 22px;
+  border-left: 1px solid var(--gold-border);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.mii-seal-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--plum-deep) 0%, var(--rose-dark) 100%);
+  border: 1px solid rgba(229, 195, 116, 0.6);
+  color: var(--gold-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mii-seal-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+  white-space: nowrap;
+}
+
+/* Footer & About Made-in-India Lion Badge */
+.footer-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-mii-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #fffdf9;
+  border: 1.5px solid var(--gold-accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.footer-mii-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.footer-mii-lockup img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-mii-wordmark {
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--plum-deep);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.footer-mii-text {
+  padding-left: 11px;
+  border-left: 1px solid var(--gold-border);
+}
+
+.footer-mii-badge strong {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--plum-deep);
+  line-height: 1.15;
+}
+
+.footer-mii-badge span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--rose-dark);
+  line-height: 1.15;
+}
+
+.about-mii-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 9px 16px 9px 12px;
+  border-radius: var(--radius-md);
+  background: #fffdf9;
+  border: 1.5px solid var(--gold-accent);
+}
+
+.about-mii-inline .footer-mii-lockup img {
+  height: 38px;
+}
+
+.about-mii-inline .footer-mii-wordmark {
+  font-size: 0.56rem;
+}
+
+.about-mii-label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--rose-primary);
+}
+
+.about-mii-inline strong {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--plum-deep);
+  line-height: 1.15;
 }
 
 /* ==================== PRODUCT CATALOG ==================== */
@@ -1469,9 +1716,10 @@ ol {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 16%;
   border-radius: 10px;
   border: 1px solid var(--rose-border);
-  filter: contrast(1.03) saturate(1.04);
+  filter: contrast(1.02) saturate(1.03);
   transition: transform 0.4s ease;
 }
 
@@ -1529,6 +1777,13 @@ ol {
   color: var(--wa-green-dark);
   font-size: 0.66rem;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.stock-pill--mto {
+  background-color: var(--gold-soft);
+  color: var(--gold-dark);
+  border: 1px solid var(--gold-border);
 }
 
 .product-swatch-row {
@@ -1711,6 +1966,7 @@ ol {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 16%;
 }
 
 .mto-badge {
@@ -3171,8 +3427,40 @@ details.faq-item[open] .faq-answer {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 16%;
   border-radius: var(--radius-md);
   border: 1px solid var(--rose-border);
+}
+
+.modal-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-white);
+  border: 1px solid var(--rose-border-strong);
+  box-shadow: 0 4px 12px rgba(50, 12, 28, 0.06);
+}
+
+.modal-view-btn {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.modal-view-btn:hover {
+  color: var(--rose-dark);
+}
+
+.modal-view-btn.is-active {
+  background-color: var(--plum-deep);
+  color: var(--gold-accent);
 }
 
 .modal-photo-note {
@@ -3597,6 +3885,26 @@ details.faq-item[open] .faq-answer {
 
   .why-compare-bar {
     padding: 22px 18px;
+  }
+
+  .mii-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 22px 18px;
+    gap: 14px;
+  }
+
+  .mii-lion-img {
+    height: 76px;
+  }
+
+  .mii-seal-meta {
+    align-items: center;
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: none;
+    border-top: 1px solid var(--gold-border);
+    text-align: center;
   }
 
   .why-compare-actions {
