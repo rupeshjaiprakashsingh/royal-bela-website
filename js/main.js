@@ -271,7 +271,7 @@
     return article;
   }
 
-  function renderProducts() {
+  function renderProducts(animateCards) {
     if (!productGrid) return;
 
     const list = getFilteredProducts();
@@ -306,10 +306,22 @@
 
     emptyState.hidden = true;
     const fragment = document.createDocumentFragment();
-    list.forEach(function (product) {
-      fragment.appendChild(createProductCard(product));
+    list.forEach(function (product, idx) {
+      const card = createProductCard(product);
+      if (animateCards) {
+        card.style.setProperty("--card-delay", idx * 95 + "ms");
+        card.classList.add("is-entering");
+      } else {
+        card.setAttribute("data-animate", "reveal-scale");
+        card.setAttribute("data-delay", String(idx * 110));
+      }
+      fragment.appendChild(card);
     });
     productGrid.appendChild(fragment);
+
+    if (!animateCards) {
+      observeAnimateElements(productGrid.querySelectorAll("[data-animate]"));
+    }
   }
 
   function setGrade(grade) {
@@ -319,7 +331,7 @@
       searchInput.value = "";
       searchClearBtn.hidden = true;
     }
-    renderProducts();
+    renderProducts(true);
   }
 
   function updateActiveNav(target) {
@@ -707,10 +719,15 @@
   const zoomTriggers = Array.from(document.querySelectorAll(".zoomable-trigger"));
   let currentLightboxIdx = 0;
 
-  function renderLightbox(index) {
+  function renderLightbox(index, animateSwap) {
     if (!zoomTriggers.length || !lightbox) return;
     currentLightboxIdx = (index + zoomTriggers.length) % zoomTriggers.length;
     const item = zoomTriggers[currentLightboxIdx];
+    if (animateSwap && lightboxImg) {
+      lightboxImg.classList.remove("is-switching");
+      void lightboxImg.offsetWidth;
+      lightboxImg.classList.add("is-switching");
+    }
     lightboxImg.src = item.getAttribute("data-lightbox-src") || "";
     lightboxImg.alt = item.getAttribute("data-lightbox-title") || "Royal Bela factory photo";
     lightboxTitle.textContent = item.getAttribute("data-lightbox-title") || "";
@@ -723,7 +740,7 @@
   function openLightbox(index) {
     if (!lightbox) return;
     lastFocusedElement = document.activeElement;
-    renderLightbox(index);
+    renderLightbox(index, false);
     lightbox.hidden = false;
     document.body.classList.add("modal-open");
     if (lightboxClose) lightboxClose.focus();
@@ -747,12 +764,12 @@
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightboxPrev) {
     lightboxPrev.addEventListener("click", function () {
-      renderLightbox(currentLightboxIdx - 1);
+      renderLightbox(currentLightboxIdx - 1, true);
     });
   }
   if (lightboxNext) {
     lightboxNext.addEventListener("click", function () {
-      renderLightbox(currentLightboxIdx + 1);
+      renderLightbox(currentLightboxIdx + 1, true);
     });
   }
   if (lightbox) {
@@ -761,25 +778,126 @@
     });
   }
 
-  // Subtle Scroll Reveal Polish
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const revealEls = document.querySelectorAll(".reveal-on-scroll");
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove("is-pending");
-            observer.unobserve(entry.target);
-          }
+  // ==================== LUXURY SCROLL REVEAL, PROGRESS BAR & SCROLL-SPY ====================
+
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let scrollObserver = null;
+
+  function revealElement(el) {
+    el.classList.add("is-visible");
+    if (scrollObserver) {
+      scrollObserver.unobserve(el);
+    }
+  }
+
+  function observeAnimateElements(nodeList) {
+    if (!nodeList || !nodeList.length) return;
+    const els = Array.from(nodeList);
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    if (!scrollObserver) {
+      scrollObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              revealElement(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+    }
+
+    els.forEach(function (el) {
+      const delay = el.getAttribute("data-delay");
+      if (delay) {
+        el.style.setProperty("--anim-delay", delay + "ms");
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+        window.requestAnimationFrame(function () {
+          revealElement(el);
         });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-    revealEls.forEach(function (el) {
-      el.classList.add("is-pending");
-      observer.observe(el);
+      } else {
+        scrollObserver.observe(el);
+      }
     });
   }
+
+  function sweepVisibleElements() {
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 60;
+    document.querySelectorAll("[data-animate]:not(.is-visible)").forEach(function (el) {
+      const rect = el.getBoundingClientRect();
+      if (atBottom || rect.top < window.innerHeight * 0.98) {
+        revealElement(el);
+      }
+    });
+  }
+
+  // Top Scroll Progress Thread + Header Elevation + Scroll-Spy Active Nav
+  const scrollProgressEl = document.getElementById("scroll-progress");
+  const siteHeaderEl = document.getElementById("site-header");
+  const spySections = ["collection", "size-guide", "raw-to-product", "manufacturing", "wholesale"]
+    .map(function (id) {
+      return document.getElementById(id);
+    })
+    .filter(Boolean);
+
+  let scrollTicking = false;
+
+  function handleScrollFrame() {
+    scrollTicking = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+    if (scrollProgressEl && docHeight > 0) {
+      const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+      scrollProgressEl.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+
+    if (siteHeaderEl) {
+      siteHeaderEl.classList.toggle("is-scrolled", scrollTop > 24);
+    }
+
+    if (spySections.length) {
+      const probeY = scrollTop + 170;
+      let activeId = "collection";
+      spySections.forEach(function (sec) {
+        if (probeY >= sec.offsetTop) {
+          activeId = sec.id;
+        }
+      });
+      updateActiveNav(activeId);
+    }
+
+    sweepVisibleElements();
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(handleScrollFrame);
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("hashchange", function () {
+    window.setTimeout(sweepVisibleElements, 120);
+  });
+
+  observeAnimateElements(document.querySelectorAll("[data-animate]"));
+  handleScrollFrame();
 
   // Copy Factory Address Helper
   const copyAddressBtn = document.getElementById("copy-address-btn");
@@ -805,9 +923,9 @@
       if (event.key === "Escape") {
         closeLightbox();
       } else if (event.key === "ArrowLeft") {
-        renderLightbox(currentLightboxIdx - 1);
+        renderLightbox(currentLightboxIdx - 1, true);
       } else if (event.key === "ArrowRight") {
-        renderLightbox(currentLightboxIdx + 1);
+        renderLightbox(currentLightboxIdx + 1, true);
       }
       return;
     }
@@ -863,6 +981,9 @@
         escapeHtml(info.cm) +
         " cm</strong></span>" +
         "<small>Available across all 3 Royal Bela cotton-lycra grades</small></div>";
+      sizeFinderResult.classList.remove("is-popping");
+      void sizeFinderResult.offsetWidth;
+      sizeFinderResult.classList.add("is-popping");
     }
   }
 

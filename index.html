@@ -12,8 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("anim-ready");</script>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ==================== TOP UTILITY BAR ==================== -->
@@ -302,20 +304,20 @@
     <!-- ==================== RICH RUBY-PLUM & GOLD KPI BAR ==================== -->
     <div class="kpi-band">
       <div class="container">
-        <dl class="kpi-strip-dark" aria-label="Royal Bela manufacturing benchmarks">
-          <div class="kpi-dark-item">
+        <dl class="kpi-strip-dark" data-animate="zoom-in" aria-label="Royal Bela manufacturing benchmarks">
+          <div class="kpi-dark-item" data-animate="fade-up" data-delay="60">
             <dt class="kpi-dark-value">GINZA 1st</dt>
             <dd class="kpi-dark-label">1st-Quality Elastic &amp; Shree Balaji Fabric</dd>
           </div>
-          <div class="kpi-dark-item">
+          <div class="kpi-dark-item" data-animate="fade-up" data-delay="140">
             <dt class="kpi-dark-value">6 Colours</dt>
             <dd class="kpi-dark-label">Available in Every Bra Style</dd>
           </div>
-          <div class="kpi-dark-item">
+          <div class="kpi-dark-item" data-animate="fade-up" data-delay="220">
             <dt class="kpi-dark-value">S &ndash; XXXL</dt>
             <dd class="kpi-dark-label">30&ndash;40 Inch / 75&ndash;100 cm Graded</dd>
           </div>
-          <div class="kpi-dark-item">
+          <div class="kpi-dark-item" data-animate="fade-up" data-delay="300">
             <dt class="kpi-dark-value">Sporty &amp; Print</dt>
             <dd class="kpi-dark-label">High-Demand Sporty Ready &middot; Print MTO</dd>
           </div>
@@ -326,7 +328,7 @@
     <!-- ==================== GENUINE BRA COLLECTION (IMMEDIATE VISUAL IMPACT) ==================== -->
     <section class="section products-section" id="collection" aria-labelledby="products-heading">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header" data-animate="fade-up">
           <p class="eyebrow">Direct Factory Catalog &middot; 6 Colours in Every Style</p>
           <h2 id="products-heading" class="section-title">High-Demand Sporty &amp; Comfort Bra Range</h2>
           <div class="section-ornament" aria-hidden="true"><span>&#10022;</span></div>
@@ -335,7 +337,7 @@
           </p>
         </header>
 
-        <div class="collection-toolbar">
+        <div class="collection-toolbar" data-animate="fade-up" data-delay="80">
           <div class="filter-pills" role="tablist" aria-label="Filter bras by quality grade">
             <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="All">
               All Styles (3)
@@ -366,7 +368,7 @@
         </div>
 
         <!-- Made-to-Order Floral Printed Bra Range Card -->
-        <div class="mto-printed-card reveal-on-scroll">
+        <div class="mto-printed-card reveal-on-scroll" data-animate="reveal-scale">
           <button
             type="button"
             class="mto-printed-media zoomable-trigger"
@@ -415,7 +417,7 @@
     <!-- ==================== INTERACTIVE SIZE FINDER & QUALITY GRADES BENTO ==================== -->
     <section class="section specs-section" id="size-guide" aria-labelledby="size-guide-heading">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header" data-animate="fade-up">
           <p class="eyebrow">Fit &amp; Fabric Guide &middot; Made in India</p>
           <h2 id="size-guide-heading" class="section-title">Find Your Royal Bela Size &amp; Grade</h2>
           <div class="section-ornament" aria-hidden="true"><span>&#10022;</span></div>
@@ -426,7 +428,7 @@
 
         <div class="specs-bento">
           <!-- Left Card: Interactive Royal Bela Official Size Finder + Chart -->
-          <div class="bento-card bento-card--size">
+          <div class="bento-card bento-card--size" data-animate="fade-left">
             <div class="bento-card-head">
               <span class="bento-tag">Official Box Size Chart</span>
               <h3 class="bento-title">Quick Size Finder</h3>
@@ -492,7 +494,7 @@
           </div>
 
           <!-- Right Card: 3 Quality Grades Breakdown -->
-          <div class="bento-card bento-card--grades" id="grades">
+          <div class="bento-card bento-card--grades" id="grades" data-animate="fade-right" data-delay="100">
             <div class="bento-card-head">
               <span class="bento-tag bento-tag--gold">3 In-House Quality Tiers</span>
               <h3 class="bento-title">Fabric &amp; Support Grades</h3>
@@ -500,7 +502,7 @@
             </div>
 
             <div class="grade-stack">
-              <a href="#collection" class="grade-row grade-row--featured" data-grade-link="Wide-Strap Comfort">
+              <a href="#collection" class="grade-row grade-row--featured" data-grade-link="Wide-Strap Comfort" data-animate="fade-up" data-delay="120">
                 <div class="grade-row-top">
                   <span class="grade-pill-num">01</span>
                   <div class="grade-row-head">
@@ -512,7 +514,7 @@
                 <p class="grade-row-desc">Cushioned zero-dig wide straps, double-needle scoop neckline, and soft ribbed anti-roll band for all-day ease.</p>
               </a>
 
-              <a href="#collection" class="grade-row" data-grade-link="Colorfast Daily">
+              <a href="#collection" class="grade-row" data-grade-link="Colorfast Daily" data-animate="fade-up" data-delay="210">
                 <div class="grade-row-top">
                   <span class="grade-pill-num">02</span>
                   <div class="grade-row-head">
@@ -524,7 +526,7 @@
                 <p class="grade-row-desc">Deep colorfast everyday staple built for frequent home, office, and travel washing without losing stretch.</p>
               </a>
 
-              <a href="#collection" class="grade-row" data-grade-link="Reinforced Side-Support">
+              <a href="#collection" class="grade-row" data-grade-link="Reinforced Side-Support" data-animate="fade-up" data-delay="300">
                 <div class="grade-row-top">
                   <span class="grade-pill-num">03</span>
                   <div class="grade-row-head">
@@ -544,7 +546,7 @@
     <!-- ==================== FROM RAW MATERIAL TO FINISHED PRODUCT ==================== -->
     <section class="section journey-section" id="raw-to-product" aria-labelledby="journey-heading">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header" data-animate="fade-up">
           <p class="eyebrow">100% Real In-House Production Proof</p>
           <h2 id="journey-heading" class="section-title">From Raw Material to Finished Bra</h2>
           <div class="section-ornament" aria-hidden="true"><span>&#10022;</span></div>
@@ -554,7 +556,7 @@
         </header>
 
         <ol class="journey-grid">
-          <li class="journey-card reveal-on-scroll">
+          <li class="journey-card reveal-on-scroll" data-animate="reveal-scale" data-delay="0">
             <button
               type="button"
               class="journey-media zoomable-trigger"
@@ -581,7 +583,7 @@
             </div>
           </li>
 
-          <li class="journey-card reveal-on-scroll">
+          <li class="journey-card reveal-on-scroll" data-animate="reveal-scale" data-delay="90">
             <button
               type="button"
               class="journey-media zoomable-trigger"
@@ -608,7 +610,7 @@
             </div>
           </li>
 
-          <li class="journey-card reveal-on-scroll">
+          <li class="journey-card reveal-on-scroll" data-animate="reveal-scale" data-delay="180">
             <button
               type="button"
               class="journey-media zoomable-trigger"
@@ -635,7 +637,7 @@
             </div>
           </li>
 
-          <li class="journey-card reveal-on-scroll">
+          <li class="journey-card reveal-on-scroll" data-animate="reveal-scale" data-delay="0">
             <button
               type="button"
               class="journey-media zoomable-trigger"
@@ -662,7 +664,7 @@
             </div>
           </li>
 
-          <li class="journey-card reveal-on-scroll">
+          <li class="journey-card reveal-on-scroll" data-animate="reveal-scale" data-delay="90">
             <button
               type="button"
               class="journey-media zoomable-trigger"
@@ -689,7 +691,7 @@
             </div>
           </li>
 
-          <li class="journey-card reveal-on-scroll">
+          <li class="journey-card reveal-on-scroll" data-animate="reveal-scale" data-delay="180">
             <button
               type="button"
               class="journey-media zoomable-trigger"
@@ -717,7 +719,7 @@
           </li>
         </ol>
 
-        <div class="journey-proof-bar">
+        <div class="journey-proof-bar" data-animate="fade-up">
           <div class="journey-proof-copy">
             <strong>Genuine Factory Proof &mdash; Inspect Fabric Quality Yourself</strong>
             <span>Want to feel our 180&ndash;190 GSM cotton-lycra and GINZA elastic finish before ordering bulk? Request a sample piece on WhatsApp.</span>
@@ -738,19 +740,19 @@
     <section class="section dark-band factory-section" id="manufacturing" aria-labelledby="factory-heading">
       <div class="container">
         <div class="factory-header-split">
-          <div>
+          <div data-animate="fade-left">
             <p class="eyebrow eyebrow--gold">Inside Our Kalyan Manufacturing Unit</p>
             <h2 id="factory-heading" class="section-title section-title--left section-title--light">
               Stitched on Our Floor.<br />Checked Piece by Piece.
             </h2>
           </div>
-          <p class="factory-intro-copy">
+          <p class="factory-intro-copy" data-animate="fade-right" data-delay="100">
             <strong>Royal Bela</strong> (Mfg. &amp; Mktd. by <strong>Dataar Enterprises</strong>) is a real stitching unit&mdash;not a trading label. Every bra is cut, stitched on our industrial <strong>JUKI LZ-1286</strong>, <strong>ZOJE Digital</strong>, and <strong>multi-needle flatlock</strong> machines, QC-inspected, and packed in branded Royal Bela boxes right here.
           </p>
         </div>
 
         <!-- Verified Govt. of India MSME Registration Seal (Safe Public Details Only) -->
-        <div class="msme-trust-strip" aria-label="Government of India MSME Udyam Registration">
+        <div class="msme-trust-strip" data-animate="zoom-in" aria-label="Government of India MSME Udyam Registration">
           <div class="msme-seal-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4Z" />
@@ -767,7 +769,7 @@
 
         <!-- Editorial 2x2 Large Real Factory Photo Showcase -->
         <div class="factory-bento-grid" aria-label="Real photographs from inside the Royal Bela factory">
-          <figure class="factory-photo-card reveal-on-scroll">
+          <figure class="factory-photo-card reveal-on-scroll" data-animate="reveal-scale" data-delay="0">
             <button
               type="button"
               class="factory-photo-wrap zoomable-trigger"
@@ -792,7 +794,7 @@
             </figcaption>
           </figure>
 
-          <figure class="factory-photo-card reveal-on-scroll">
+          <figure class="factory-photo-card reveal-on-scroll" data-animate="reveal-scale" data-delay="130">
             <button
               type="button"
               class="factory-photo-wrap zoomable-trigger"
@@ -817,7 +819,7 @@
             </figcaption>
           </figure>
 
-          <figure class="factory-photo-card reveal-on-scroll">
+          <figure class="factory-photo-card reveal-on-scroll" data-animate="reveal-scale" data-delay="0">
             <button
               type="button"
               class="factory-photo-wrap zoomable-trigger"
@@ -842,7 +844,7 @@
             </figcaption>
           </figure>
 
-          <figure class="factory-photo-card reveal-on-scroll">
+          <figure class="factory-photo-card reveal-on-scroll" data-animate="reveal-scale" data-delay="130">
             <button
               type="button"
               class="factory-photo-wrap zoomable-trigger"
@@ -868,7 +870,7 @@
           </figure>
         </div>
 
-        <div class="factory-visit-cta-bar">
+        <div class="factory-visit-cta-bar" data-animate="fade-up">
           <div>
             <strong>Want to inspect our stitching floor in person?</strong>
             <span>Wholesalers, boutique owners &amp; retail buyers are welcome to visit our Kalyan unit by prior WhatsApp confirmation.</span>
@@ -882,7 +884,7 @@
     <section class="section quote-section" id="wholesale" aria-labelledby="wholesale-heading">
       <div class="container">
         <div class="quote-shell">
-          <div class="quote-info">
+          <div class="quote-info" data-animate="fade-left">
             <p class="eyebrow eyebrow--gold">Direct Factory Desk &middot; Retail &amp; Wholesale</p>
             <h2 id="wholesale-heading" class="section-title section-title--left section-title--light">
               Direct Factory Rates.<br />Zero Middlemen.
@@ -918,7 +920,7 @@
             </div>
           </div>
 
-          <form class="quote-form-card" id="whatsapp-quote-form">
+          <form class="quote-form-card" id="whatsapp-quote-form" data-animate="fade-right" data-delay="120">
             <h3 class="quote-form-title">Instant WhatsApp Enquiry</h3>
             <p class="quote-form-subtitle">Fill in quick details&mdash;we&rsquo;ll open your pre-filled Royal Bela message in WhatsApp.</p>
 
@@ -993,34 +995,35 @@
     <!-- ==================== FAQ + CONTACT SPLIT ==================== -->
     <section class="section faq-section" id="faq" aria-labelledby="faq-heading">
       <div class="container">
-        <header class="section-header">
+        <header class="section-header" data-animate="fade-up">
           <p class="eyebrow">Buyer &amp; Retailer FAQ</p>
           <h2 id="faq-heading" class="section-title">Frequently Asked Questions</h2>
+          <div class="section-ornament" aria-hidden="true"><span>&#10022;</span></div>
         </header>
 
         <div class="faq-list">
-          <details class="faq-item" open>
+          <details class="faq-item" data-animate="fade-up" data-delay="0" open>
             <summary class="faq-question">Do you manufacture Royal Bela bras in-house?</summary>
             <p class="faq-answer">
               Yes. Every Royal Bela bra is cut, stitched on our in-house industrial JUKI, ZOJE, and multi-needle flatlock machinery, quality-checked, and packed in branded Royal Bela boxes at Dataar Enterprises in Kalyan. We specialize exclusively in women&rsquo;s bras.
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" data-animate="fade-up" data-delay="80">
             <summary class="faq-question">Can I order a single piece or sample before placing a bulk order?</summary>
             <p class="faq-answer">
               Yes. Individual shoppers can enquire for single pieces or 3-piece packs, and store or wholesale buyers can request sample pieces to inspect our cotton-lycra fabric weight, elastic softness, and stitching quality before booking bulk boxes.
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" data-animate="fade-up" data-delay="160">
             <summary class="faq-question">What fabrics, elastics, colours &amp; printed styles do you manufacture?</summary>
             <p class="faq-answer">
               We use <strong>Shree Balaji</strong> mill combed cotton-lycra fabrics and genuine <strong>GINZA 1st-Quality</strong> elastics. Every style comes in <strong>6 colour options</strong> across sizes <strong>S (30&Prime;/75 cm)</strong> to <strong>XXXL (40&Prime;/100 cm)</strong>. Our <strong>Sporty Comfort</strong> line is in highest demand and kept in ready stock, while <strong>Floral Printed</strong> bras (6 print colours) are manufactured on confirmed bulk orders.
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" data-animate="fade-up" data-delay="240">
             <summary class="faq-question">What is the packing &amp; MOQ for retail stores and wholesalers?</summary>
             <p class="faq-answer">
               Store buyers can start with branded 6-piece Royal Bela retail boxes in standard or assorted size ratios. Larger wholesale lot pricing is shared directly via WhatsApp (+91 70384 42143) based on grade and volume.
@@ -1033,9 +1036,10 @@
     <!-- ==================== VISIT OUR FACTORY & DIRECT CONTACT ==================== -->
     <section class="section contact-section" id="contact" aria-labelledby="visit-factory-heading">
       <div class="container">
-        <header class="section-header" id="visit-factory">
+        <header class="section-header" id="visit-factory" data-animate="fade-up">
           <p class="eyebrow">Open Factory Policy &middot; Visitors Welcome</p>
           <h2 id="visit-factory-heading" class="section-title">Visit Our Kalyan Manufacturing Unit</h2>
+          <div class="section-ornament" aria-hidden="true"><span>&#10022;</span></div>
           <p class="section-subtitle">
             See our raw materials, GINZA elastics, live JUKI &amp; ZOJE stitching floor, and finished Royal Bela boxes in person before placing your order.
           </p>
@@ -1043,7 +1047,7 @@
 
         <!-- Factory Visit Card + Live Google Map -->
         <div class="visit-factory-card">
-          <div class="visit-details">
+          <div class="visit-details" data-animate="fade-left">
             <span class="bento-tag bento-tag--gold">Genuine Factory Visit &middot; Kalyan, Maharashtra</span>
             <h3 class="visit-title">Dataar Enterprises &mdash; Royal Bela Unit</h3>
             <p class="visit-intro">
@@ -1089,7 +1093,7 @@
             </div>
           </div>
 
-          <div class="visit-map-panel">
+          <div class="visit-map-panel" data-animate="zoom-in" data-delay="120">
             <iframe
               title="Dataar Enterprises Royal Bela Factory Location — Adiwali, Kalyan 421306"
               src="https://maps.google.com/maps?q=Adiwali,+Kalyan,+Maharashtra+421306&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -1118,6 +1122,8 @@
             target="_blank"
             rel="noopener noreferrer"
             class="contact-card contact-card--whatsapp"
+            data-animate="fade-up"
+            data-delay="0"
           >
             <span class="contact-icon contact-icon--whatsapp" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -1128,7 +1134,7 @@
             <span class="contact-value">+91 70384 42143</span>
           </a>
 
-          <a href="tel:+917038442143" class="contact-card">
+          <a href="tel:+917038442143" class="contact-card" data-animate="fade-up" data-delay="100">
             <span class="contact-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
@@ -1138,7 +1144,7 @@
             <span class="contact-value">+91 70384 42143</span>
           </a>
 
-          <a href="mailto:rrroyalbela1137@gmail.com" class="contact-card">
+          <a href="mailto:rrroyalbela1137@gmail.com" class="contact-card" data-animate="fade-up" data-delay="200">
             <span class="contact-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -1156,7 +1162,7 @@
   <!-- ==================== DARK RUBY-PLUM FOOTER ==================== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-top" data-animate="fade-up">
         <div class="footer-brand">
           <a href="#home" class="footer-logo-badge" aria-label="Royal Bela Home" data-reset-filter="true">
             <img
