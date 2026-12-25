@@ -776,7 +776,7 @@ ol {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 22px;
 }
 
 .nav-link {
