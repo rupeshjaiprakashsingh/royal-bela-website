@@ -3,267 +3,1034 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Printable Retail & Wholesale Product Catalogue for Royal Bela (Mfg. & Mktd. By Dataar Enterprises, Kalyan)." />
-  <title>Royal Bela — Printable Factory Catalogue | Dataar Enterprises</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23c82d65'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e5c473' stroke-width='1.5'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='12' fill='%23ffffff'%3ERB%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Official Royal Bela Product Catalogue 2026 — Sporty Comfort & Floral Printed Women's Bras with INR Prices, 6-Colour Shades, and Sizes S to XXXL." />
+  <title>Royal Bela — Official Product Catalogue 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23b82258'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e5c374' stroke-width='1.5'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='12' fill='%23ffffff'%3ERB%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css" />
   <style>
-    body {
-      background-color: #f7f1f3;
+    :root {
+      --plum-deep: #320c1c;
+      --plum-darker: #220713;
+      --plum-mid: #4c142b;
+      --rose-primary: #b82258;
+      --rose-dark: #8e1642;
+      --rose-soft: #fcf5f7;
+      --rose-blush: #f9e6ed;
+      --rose-border: #ead2dc;
+      --rose-border-strong: #d8aec0;
+      --gold: #e5c374;
+      --gold-dark: #946d20;
+      --gold-soft: #fbf5e6;
+      --gold-border: #e6d19e;
+      --wa-green: #1e874a;
+      --wa-soft: #e8f7ee;
+      --text-primary: #26171d;
+      --text-secondary: #58444c;
+      --text-muted: #7f6a72;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    .cat-toolbar {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: #ebe2e6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    /* ==================== WEB VIEWER TOOLBAR (HIDDEN IN PDF) ==================== */
+    .viewer-toolbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background-color: var(--plum-deep);
+      z-index: 100;
+      background-color: var(--plum-darker);
+      border-bottom: 1px solid rgba(229, 195, 116, 0.3);
+      padding: 11px 20px;
       color: #ffffff;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--plum-border);
     }
 
-    .cat-toolbar-inner {
+    .viewer-toolbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .cat-toolbar-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: rgba(255, 240, 244, 0.92);
-    }
-
-    .cat-toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .cat-sheet {
-      max-width: 960px;
-      margin: 28px auto 48px;
-      background-color: #ffffff;
-      border: 1px solid var(--rose-border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-subtle);
-      padding: 36px 40px 40px;
+    .viewer-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255, 243, 247, 0.92);
     }
 
-    .cat-header {
+    .viewer-title span {
+      color: var(--gold);
+    }
+
+    .viewer-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 22px;
-      border-bottom: 2px solid var(--rose-primary);
+      gap: 8px;
     }
 
-    .cat-brand {
+    .t-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .t-btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .t-btn--gold {
+      background: var(--gold);
+      color: var(--plum-darker);
+      font-weight: 700;
+    }
+
+    .t-btn--rose {
+      background: var(--rose-primary);
+      color: #ffffff;
+    }
+
+    .t-btn--wa {
+      background: var(--wa-green);
+      color: #ffffff;
+    }
+
+    /* ==================== A4 CATALOGUE SHEET SYSTEM ==================== */
+    .catalogue-stack {
+      padding: 24px 16px 48px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      gap: 24px;
     }
 
-    .cat-brand img {
-      height: 60px;
+    .cat-page {
+      width: 210mm;
+      height: 297mm;
+      background-color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 48px rgba(34, 7, 19, 0.18);
+    }
+
+    .cat-page:not(:last-child) {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* ==================== PAGE 1: LUXURY COVER & MASTER PRICE LIST ==================== */
+    .cover-hero {
+      background: linear-gradient(155deg, #270715 0%, #3d0f23 55%, #5b1735 100%);
+      padding: 6.5mm 13mm 7mm;
+      color: #ffffff;
+      position: relative;
+      border-bottom: 2.5px solid var(--gold);
+    }
+
+    .cover-inner-frame {
+      border: 1px solid rgba(229, 195, 116, 0.36);
+      border-radius: 12px;
+      padding: 5.5mm 8mm 6.5mm;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(229, 195, 116, 0.12), transparent 62%);
+    }
+
+    .cover-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 5px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .cover-logo-badge img {
+      height: 14mm;
       width: auto;
       object-fit: contain;
-      align-self: flex-start;
     }
 
-    .cat-brand-sub {
-      font-size: 0.72rem;
+    .cover-kicker {
+      margin-top: 3.5mm;
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cover-title {
+      margin-top: 1.5mm;
+      font-family: var(--font-serif);
+      font-size: 27pt;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .cover-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .cover-sub {
+      margin-top: 1.8mm;
+      font-size: 8.8pt;
+      color: rgba(255, 242, 247, 0.86);
+    }
+
+    .cover-preview-strip {
+      margin-top: 5mm;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4.5mm;
+    }
+
+    .cover-preview-card {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1.5px solid rgba(229, 195, 116, 0.52);
+      background: #ffffff;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .cover-preview-card img {
+      width: 100%;
+      height: 32mm;
+      object-fit: cover;
+    }
+
+    .cover-preview-cap {
+      padding: 2mm 3mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: #fffdfc;
+    }
+
+    .cover-preview-cap span:last-child {
+      color: var(--rose-dark);
+    }
+
+    .cover-body {
+      flex: 1;
+      padding: 6mm 13mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #fffdfc 0%, #ffffff 100%);
+    }
+
+    .section-head-compact {
+      text-align: center;
+      margin-bottom: 4.5mm;
+    }
+
+    .section-head-compact .kicker {
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-primary);
+    }
+
+    .section-head-compact h2 {
+      font-family: var(--font-serif);
+      font-size: 19pt;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-top: 1mm;
+    }
+
+    .ornament {
+      margin: 1.8mm auto 0;
+      width: 38mm;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-dark);
+      font-size: 7pt;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+    }
+
+    /* Master Price List Table */
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--rose-border);
+      font-size: 8.1pt;
+    }
+
+    .rate-table thead th {
+      background: var(--plum-deep);
+      color: var(--gold);
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2.8mm 3mm;
+      text-align: left;
+    }
+
+    .rate-table thead th:last-child,
+    .rate-table tbody td:last-child {
+      text-align: right;
+    }
+
+    .rate-table tbody td {
+      padding: 2.4mm 2.8mm;
+      border-bottom: 1px solid #f2e2e8;
+      vertical-align: middle;
+      color: var(--text-secondary);
+    }
+
+    .rate-table tbody td:nth-child(4),
+    .rate-table tbody td:nth-child(5) {
+      white-space: nowrap;
+    }
+
+    .rate-table tbody tr:nth-child(even) {
+      background-color: #fdf9fb;
+    }
+
+    .rate-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .code-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--rose-blush);
+      color: var(--rose-dark);
+      font-weight: 700;
+      font-size: 7.3pt;
+      white-space: nowrap;
+    }
+
+    .style-name-cell {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .status-chip {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 6.5pt;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .status-chip--ready {
+      background: var(--wa-soft);
+      color: var(--wa-green);
+    }
+
+    .status-chip--mto {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-border);
+    }
+
+    .price-cell {
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--rose-dark);
+      white-space: nowrap;
+    }
+
+    .wholesale-note {
+      margin-top: 3.5mm;
+      padding: 2.8mm 4mm;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 7.7pt;
+      color: #5b4314;
+      line-height: 1.45;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5mm;
+      margin-top: 4.5mm;
+    }
+
+    .pillar-box {
+      padding: 3mm 2.5mm;
+      border-radius: 8px;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      text-align: center;
+    }
+
+    .pillar-box strong {
+      display: block;
+      font-size: 8.2pt;
+      color: var(--rose-dark);
+      margin-bottom: 0.8mm;
+    }
+
+    .pillar-box span {
+      font-size: 7pt;
+      color: var(--text-secondary);
+      line-height: 1.3;
+      display: block;
+    }
+
+    .cover-footer {
+      background: var(--plum-darker);
+      color: rgba(255, 240, 245, 0.9);
+      padding: 4mm 13mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.7pt;
+      border-top: 1.5px solid var(--gold);
+    }
+
+    .cover-footer strong {
+      color: var(--gold);
+    }
+
+    /* ==================== INNER PAGES (PAGE 2 & PAGE 3) ==================== */
+    .page-header {
+      padding: 6mm 13mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--rose-border-strong);
+      background: linear-gradient(180deg, #fffafc 0%, #ffffff 100%);
+    }
+
+    .page-header-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .page-header-brand img {
+      height: 10mm;
+      width: auto;
+    }
+
+    .page-header-brand span {
+      font-size: 7pt;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--rose-dark);
+      border-left: 1px solid var(--rose-border-strong);
+      padding-left: 9px;
     }
 
-    .cat-contact {
+    .page-header-meta {
       text-align: right;
-      font-size: 0.82rem;
-      line-height: 1.55;
-      color: var(--text-secondary);
-    }
-
-    .cat-contact strong {
-      color: var(--text-primary);
-    }
-
-    .cat-section-title {
-      margin-top: 28px;
-      margin-bottom: 14px;
-      font-family: var(--font-serif);
-      font-size: 1.65rem;
+      font-size: 7.4pt;
+      color: var(--text-muted);
       font-weight: 600;
-      color: var(--rose-dark);
-      border-bottom: 1px solid var(--rose-border);
-      padding-bottom: 6px;
     }
 
-    .cat-product-grid {
+    .page-header-meta strong {
+      color: var(--plum-deep);
+    }
+
+    .page-body {
+      flex: 1;
+      padding: 5.5mm 13mm 5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .collection-banner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4.5mm;
+    }
+
+    .collection-banner .kicker {
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose-primary);
+    }
+
+    .collection-banner h1,
+    .collection-banner h2 {
+      font-family: var(--font-serif);
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.08;
+      margin-top: 0.8mm;
+    }
+
+    .collection-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 7.2pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .collection-badge--ready {
+      background: var(--wa-soft);
+      color: var(--wa-green);
+      border: 1px solid rgba(30, 135, 74, 0.25);
+    }
+
+    .collection-badge--mto {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-border);
+    }
+
+    /* 2-Column Product Grid */
+    .prod-grid-2 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5mm;
     }
 
-    .cat-product-card {
+    .cat-card {
       border: 1px solid var(--rose-border);
-      border-radius: var(--radius-md);
+      border-radius: 11px;
       overflow: hidden;
-      background-color: #ffffff;
-      break-inside: avoid;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(50, 12, 28, 0.05);
     }
 
-    .cat-product-card img {
+    .cat-card-media {
+      position: relative;
+      background: #f6eff2;
+      height: 49mm;
+      overflow: hidden;
+    }
+
+    .cat-card-media--tall {
+      height: 49mm;
+    }
+
+    .cat-card-media img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
       object-fit: cover;
-      background-color: var(--surface-image);
     }
 
-    .cat-product-body {
-      padding: 14px 14px 16px;
+    .card-code-pill {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      background: rgba(34, 7, 19, 0.86);
+      border: 1px solid rgba(229, 195, 116, 0.55);
+      color: var(--gold);
+      font-size: 6.8pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
     }
 
-    .cat-product-grade {
-      font-size: 0.68rem;
+    .card-price-pill {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--rose-border-strong);
+      color: var(--rose-dark);
+      font-size: 8.6pt;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .cat-card-body {
+      padding: 3.2mm 4mm 3.6mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+      flex: 1;
+    }
+
+    .cat-card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cat-card-grade {
+      font-size: 6.7pt;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--rose-primary);
     }
 
-    .cat-product-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .cat-product-head h3 {
+    .cat-card-title {
       font-family: var(--font-serif);
-      font-size: 1.24rem;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    .cat-product-price {
+      font-size: 13.5pt;
       font-weight: 700;
-      color: var(--rose-dark);
-      font-size: 0.98rem;
-      white-space: nowrap;
+      color: var(--text-primary);
+      line-height: 1.12;
     }
 
-    .cat-product-specs {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
+    .swatch-strip {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 4px;
     }
 
-    .cat-factory-strip {
+    .swatch-dot {
+      width: 9.5px;
+      height: 9.5px;
+      border-radius: 50%;
+      border: 1px solid #ffffff;
+      box-shadow: 0 0 0 0.8px rgba(38, 23, 29, 0.28);
+    }
+
+    .swatch-label {
+      font-size: 6.7pt;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .spec-lines {
+      margin-top: 0.6mm;
+      padding-top: 1.8mm;
+      border-top: 1px solid #f4e6ec;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      break-inside: avoid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2mm 3mm;
+      font-size: 7.2pt;
+      color: var(--text-secondary);
     }
 
-    .cat-factory-strip figure {
-      border: 1px solid var(--rose-border);
-      border-radius: var(--radius-sm);
+    .spec-lines div strong {
+      color: var(--text-primary);
+    }
+
+    /* Feature Duo Horizontal Card (Page 2 & Page 3) */
+    .duo-spotlight {
+      margin-top: 4mm;
+      height: 62mm;
+      display: grid;
+      grid-template-columns: 42mm 1fr;
+      gap: 4.5mm;
+      border: 1px solid var(--rose-border-strong);
+      border-radius: 11px;
       overflow: hidden;
-      background-color: var(--bg-soft);
+      background: linear-gradient(135deg, #fff9fb 0%, #ffffff 100%);
     }
 
-    .cat-factory-strip img {
+    .duo-spotlight--printed {
+      height: 52mm;
+      grid-template-columns: 74mm 1fr;
+      margin-top: 4.5mm;
+    }
+
+    .duo-media {
+      position: relative;
+      height: 100%;
+      background: #eceae5;
+      overflow: hidden;
+    }
+
+    .duo-media img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
       object-fit: cover;
     }
 
-    .cat-factory-strip figcaption {
-      padding: 7px 9px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-align: center;
+    .duo-spotlight:not(.duo-spotlight--printed) .duo-media img {
+      object-fit: contain;
+      padding: 2mm;
     }
 
-    .cat-footer-note {
-      margin-top: 24px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rose-border);
+    .duo-body {
+      padding: 4mm 5mm 4mm 1mm;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2mm;
+    }
+
+    .duo-spotlight--printed .duo-body {
+      padding: 3.8mm 4.5mm 3.8mm 0;
+    }
+
+    .duo-head {
+      display: flex;
+      align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.78rem;
+    }
+
+    .duo-title {
+      font-family: var(--font-serif);
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.12;
+    }
+
+    .duo-price {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--rose-dark);
+      white-space: nowrap;
+    }
+
+    .duo-desc {
+      font-size: 7.8pt;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    .shade-legend {
+      margin-top: 1.5mm;
+      padding: 2.5mm 3.2mm;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--rose-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm 4.5mm;
+      align-items: center;
+    }
+
+    .shade-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4.5px;
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 1mm;
+    }
+
+    .mini-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--rose-blush);
+      color: var(--rose-dark);
+      font-size: 6.9pt;
+      font-weight: 700;
+    }
+
+    /* Official Size Chart & Order Box (Page 3) */
+    .size-care-box {
+      margin-top: 4.5mm;
+      padding: 3.8mm 4.5mm;
+      border-radius: 11px;
+      border: 1px solid var(--rose-border);
+      background: var(--rose-soft);
+    }
+
+    .size-care-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2.5mm;
+    }
+
+    .size-care-head h3 {
+      font-family: var(--font-serif);
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--plum-deep);
+    }
+
+    .size-care-head span {
+      font-size: 7.1pt;
+      font-weight: 700;
+      color: var(--rose-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--rose-border);
+      font-size: 8pt;
+    }
+
+    .size-table th,
+    .size-table td {
+      padding: 1.9mm 2.5mm;
+      text-align: center;
+      border: 1px solid #f0dfe6;
+    }
+
+    .size-table thead th {
+      background: var(--plum-deep);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .size-table tbody th {
+      background: var(--rose-blush);
+      color: var(--rose-dark);
+      font-weight: 700;
+      width: 16%;
+    }
+
+    .wash-line {
+      margin-top: 2.5mm;
+      font-size: 7.4pt;
+      color: var(--text-secondary);
+    }
+
+    .wash-line strong {
+      color: var(--text-primary);
+    }
+
+    /* Order Desk Footer Card (Page 3) */
+    .order-desk-card {
+      margin-top: 4.5mm;
+      padding: 4.5mm 5.5mm;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #270715 0%, #441127 100%);
+      border: 1.5px solid var(--gold);
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 5mm;
+      align-items: center;
+    }
+
+    .order-desk-left h3 {
+      font-family: var(--font-serif);
+      font-size: 16pt;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .order-desk-left p {
+      margin-top: 1.4mm;
+      font-size: 7.6pt;
+      color: rgba(255, 240, 246, 0.88);
+      line-height: 1.45;
+    }
+
+    .order-tiers {
+      margin-top: 2.5mm;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .order-tier-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(229, 195, 116, 0.4);
+      font-size: 6.9pt;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .order-desk-right {
+      padding-left: 5mm;
+      border-left: 1px solid rgba(229, 195, 116, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+      font-size: 7.7pt;
+    }
+
+    .wa-order-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 2.3mm 4mm;
+      border-radius: 999px;
+      background: var(--wa-green);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 8.3pt;
+    }
+
+    .desk-line strong {
+      color: var(--gold);
+    }
+
+    .page-footer {
+      padding: 3.2mm 13mm;
+      border-top: 1px solid var(--rose-border);
+      background: #fdf9fb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.2pt;
       color: var(--text-muted);
     }
 
-    @media (max-width: 780px) {
-      .cat-sheet {
-        margin: 16px;
-        padding: 22px 18px;
-      }
+    .page-footer strong {
+      color: var(--rose-dark);
+    }
 
-      .cat-contact {
-        text-align: left;
-      }
-
-      .cat-product-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cat-factory-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    /* ==================== PRINT / PDF RULES ==================== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
     }
 
     @media print {
+      html,
       body {
-        background-color: #ffffff;
+        background: #ffffff !important;
+        width: 210mm;
       }
 
-      .cat-toolbar {
+      .viewer-toolbar {
         display: none !important;
       }
 
-      .cat-sheet {
-        margin: 0;
+      .catalogue-stack {
         padding: 0;
-        max-width: 100%;
-        border: none;
+        gap: 0;
+      }
+
+      .cat-page {
         box-shadow: none;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+
+    /* ==================== MOBILE SCREEN RESPONSIVENESS ==================== */
+    @media screen and (max-width: 860px) {
+      .cat-page {
+        width: 100%;
+        max-width: 760px;
+        height: auto;
+        min-height: 0;
+        border-radius: 14px;
+      }
+
+      .cover-preview-strip,
+      .prod-grid-2,
+      .cover-pillars,
+      .duo-spotlight,
+      .duo-spotlight--printed,
+      .order-desk-card {
+        grid-template-columns: 1fr;
+      }
+
+      .order-desk-right {
+        border-left: none;
+        border-top: 1px solid rgba(229, 195, 116, 0.3);
+        padding-left: 0;
+        padding-top: 12px;
+      }
+
+      .duo-body,
+      .duo-spotlight--printed .duo-body {
+        padding: 14px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="cat-toolbar">
-    <div class="container cat-toolbar-inner">
-      <span class="cat-toolbar-title">Royal Bela &mdash; Official Direct-Factory Product Catalogue (Print / Save as PDF)</span>
-      <div class="cat-toolbar-actions">
-        <a href="index.html" class="btn btn--ghost btn--sm">&larr; Back to Website</a>
-        <button type="button" class="btn btn--primary btn--sm" id="print-catalogue-btn">Print / Save PDF</button>
+  <!-- Web-only Top Toolbar (Hidden when printed / exported to PDF) -->
+  <div class="viewer-toolbar">
+    <div class="viewer-toolbar-inner">
+      <div class="viewer-title"><span>Royal Bela&trade;</span> &middot; Official 3-Page Product Catalogue (2026)</div>
+      <div class="viewer-actions">
+        <a href="index.html" class="t-btn t-btn--ghost">&larr; Back to Website</a>
+        <a href="Royal-Bela-Product-Catalogue.pdf" download="Royal-Bela-Product-Catalogue.pdf" class="t-btn t-btn--gold">Download PDF</a>
+        <button type="button" class="t-btn t-btn--rose" onclick="window.print()">Print Catalogue</button>
         <a
-          href="https://wa.me/917038442143?text=Hello%20Royal%20Bela%2C%20I%20reviewed%20your%20product%20catalogue%20and%20would%20like%20wholesale%2Fretail%20rates."
+          href="https://wa.me/917038442143?text=Hello%20Royal%20Bela%2C%20I%20reviewed%20your%202026%20Product%20Catalogue%20and%20would%20like%20to%20place%20an%20order."
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn--whatsapp btn--sm"
+          class="t-btn t-btn--wa"
         >
           WhatsApp +91 70384 42143
         </a>
@@ -271,126 +1038,494 @@
     </div>
   </div>
 
-  <main class="cat-sheet">
-    <header class="cat-header">
-      <div class="cat-brand">
-        <img src="assets/images/royal-bela-logo.png" alt="Royal Bela — Comfortable feelings..." width="409" height="140" />
-        <span class="cat-brand-sub">Direct Women&rsquo;s Bra Manufacturer &middot; Made in India</span>
-      </div>
-      <div class="cat-contact">
-        <div><strong>Mfg. &amp; Mktd. By: Dataar Enterprises</strong></div>
-        <div>Shree Samarth Complex B-208, Adiwali, Kalyan - 421306</div>
-        <div>WhatsApp / Phone: <strong>+91 70384 42143</strong></div>
-        <div>Email: <strong>rrroyalbela1137@gmail.com</strong></div>
-      </div>
-    </header>
+  <main class="catalogue-stack">
+    <!-- ======================================================================
+         PAGE 1 — LUXURY COVER, HERO SHADE PREVIEW & MASTER PRICE LIST
+         ====================================================================== -->
+    <section class="cat-page" aria-label="Page 1: Royal Bela Cover and Price Summary">
+      <div class="cover-hero">
+        <div class="cover-inner-frame">
+          <div class="cover-logo-badge">
+            <img src="assets/images/royal-bela-logo.png" alt="Royal Bela — Comfortable feelings..." />
+          </div>
+          <p class="cover-kicker">Official Product Catalogue &middot; 2026 Collection</p>
+          <h1 class="cover-title">Everyday Comfort <em>Bras</em></h1>
+          <p class="cover-sub">
+            Direct Women&rsquo;s Bra Manufacturer &middot; Shree Balaji Mill Fabrics &amp; GINZA 1st-Quality Elastics &middot; Made in India
+          </p>
 
-    <section aria-labelledby="cat-products-heading">
-      <h1 id="cat-products-heading" class="cat-section-title">In-House Manufactured Bra Range</h1>
-      <div class="cat-product-grid" id="catalogue-product-grid"></div>
+          <div class="cover-preview-strip">
+            <div class="cover-preview-card">
+              <img src="assets/images/catalogue/cat-blush-sporty.jpg" alt="Blush Sporty Wide-Strap Bra" />
+              <div class="cover-preview-cap"><span>RB-SP-01 &middot; Blush Sporty</span><span>₹499</span></div>
+            </div>
+            <div class="cover-preview-card">
+              <img src="assets/images/catalogue/cat-black-sporty.jpg" alt="Classic Black Sporty Comfort Bra" />
+              <div class="cover-preview-cap"><span>RB-SP-02 &middot; Classic Black</span><span>₹499</span></div>
+            </div>
+            <div class="cover-preview-card">
+              <img src="assets/images/catalogue/cat-lavender-sporty.jpg" alt="Lavender-Grey Side-Support Bra" />
+              <div class="cover-preview-cap"><span>RB-SP-03 &middot; Side-Support</span><span>₹549</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-body">
+        <div>
+          <div class="section-head-compact">
+            <p class="kicker">At-a-Glance Product Range</p>
+            <h2>Master Style &amp; Price List</h2>
+            <div class="ornament" aria-hidden="true"><span>&#10022;</span></div>
+          </div>
+
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Product Style</th>
+                <th>Fabric &amp; Elastic</th>
+                <th>Colours</th>
+                <th>Sizes</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-tag">RB-SP-01</span></td>
+                <td><span class="style-name-cell">Blush Sporty Wide-Strap Bra</span><span class="status-chip status-chip--ready">Ready Stock</span></td>
+                <td>Shree Balaji 180 GSM &middot; GINZA 1st</td>
+                <td>6 Shades</td>
+                <td>S &ndash; XXXL</td>
+                <td class="price-cell">₹499</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">RB-SP-02</span></td>
+                <td><span class="style-name-cell">Classic Black Sporty Comfort Bra</span><span class="status-chip status-chip--ready">Ready Stock</span></td>
+                <td>Shree Balaji 180 GSM Colorfast</td>
+                <td>6 Shades</td>
+                <td>S &ndash; XXXL</td>
+                <td class="price-cell">₹499</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">RB-SP-03</span></td>
+                <td><span class="style-name-cell">Lavender-Grey Side-Support Bra</span><span class="status-chip status-chip--ready">Ready Stock</span></td>
+                <td>Shree Balaji 190 GSM Heavy Knit</td>
+                <td>6 Shades</td>
+                <td>S &ndash; XXXL</td>
+                <td class="price-cell">₹549</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">RB-SP-04</span></td>
+                <td><span class="style-name-cell">Warm Skin Side-Support Sporty Bra</span><span class="status-chip status-chip--ready">Ready Stock</span></td>
+                <td>Shree Balaji 190 GSM Heavy Knit</td>
+                <td>6 Shades</td>
+                <td>S &ndash; XXXL</td>
+                <td class="price-cell">₹549</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">RB-PR-01</span></td>
+                <td><span class="style-name-cell">Cocoa Floral Printed Everyday Bra</span><span class="status-chip status-chip--mto">Bulk Order</span></td>
+                <td>Shree Balaji Printed Cotton &middot; GINZA</td>
+                <td>6 Prints</td>
+                <td>S &ndash; XXXL</td>
+                <td class="price-cell">₹399</td>
+              </tr>
+              <tr>
+                <td><span class="code-tag">RB-PR-02</span></td>
+                <td><span class="style-name-cell">Powder Blue Floral Printed Bra</span><span class="status-chip status-chip--mto">Bulk Order</span></td>
+                <td>Shree Balaji Printed Cotton &middot; GINZA</td>
+                <td>6 Prints</td>
+                <td>S &ndash; XXXL</td>
+                <td class="price-cell">₹399</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="wholesale-note">
+            <strong>Retail &amp; Wholesale Note:</strong> Prices shown above are direct retail indicative prices per piece. <strong>Special factory wholesale pricing</strong> applies on <strong>6-Piece Branded Royal Bela Retail Boxes</strong> and bulk shop/distributor orders. Message style codes (e.g., <em>RB-SP-01</em>) on WhatsApp <strong>+91 70384 42143</strong> for instant bulk rates.
+          </p>
+        </div>
+
+        <div class="cover-pillars">
+          <div class="pillar-box">
+            <strong>Shree Balaji Fabrics</strong>
+            <span>180&ndash;190 GSM super-combed breathable cotton-lycra</span>
+          </div>
+          <div class="pillar-box">
+            <strong>GINZA 1st Elastic</strong>
+            <span>Original 1st-quality soft elastics with lasting recovery</span>
+          </div>
+          <div class="pillar-box">
+            <strong>6 Colours / Style</strong>
+            <span>Complete retail shade assortment in every design</span>
+          </div>
+          <div class="pillar-box">
+            <strong>Sizes S to XXXL</strong>
+            <span>Accurately graded 30&Prime; (75 cm) to 40&Prime; (100 cm)</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="cover-footer">
+        <span><strong>Dataar Enterprises</strong> &middot; Shree Samarth Complex B-208, Adiwali, Kalyan - 421306</span>
+        <span>WhatsApp / Call: <strong><a href="https://wa.me/917038442143">+91 70384 42143</a></strong> &middot; Page 01 / 03</span>
+      </footer>
     </section>
 
-    <section aria-labelledby="cat-size-heading">
-      <h2 id="cat-size-heading" class="cat-section-title">Official Royal Bela Size Chart (S &ndash; XXXL)</h2>
-      <div class="spec-table-wrap">
-        <table class="spec-table spec-table--centered">
-          <thead>
-            <tr>
-              <th scope="col">SIZE</th>
-              <th scope="col">S</th>
-              <th scope="col">M</th>
-              <th scope="col">L</th>
-              <th scope="col">XL</th>
-              <th scope="col">XXL</th>
-              <th scope="col">XXXL</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">CM</th>
-              <td>75</td>
-              <td>80</td>
-              <td>85</td>
-              <td>90</td>
-              <td>95</td>
-              <td>100</td>
-            </tr>
-            <tr>
-              <th scope="row">INCH</th>
-              <td><strong>30</strong></td>
-              <td><strong>32</strong></td>
-              <td><strong>34</strong></td>
-              <td><strong>36</strong></td>
-              <td><strong>38</strong></td>
-              <td><strong>40</strong></td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- ======================================================================
+         PAGE 2 — HIGH-DEMAND SPORTY COMFORT COLLECTION (READY STOCK)
+         ====================================================================== -->
+    <section class="cat-page" aria-label="Page 2: High-Demand Sporty Comfort Collection">
+      <header class="page-header">
+        <div class="page-header-brand">
+          <img src="assets/images/royal-bela-logo.png" alt="Royal Bela Logo" />
+          <span>Product Catalogue 2026</span>
+        </div>
+        <div class="page-header-meta">
+          <strong>Sporty Comfort Collection</strong> &middot; Page 02 / 03
+        </div>
+      </header>
+
+      <div class="page-body">
+        <div>
+          <div class="collection-banner">
+            <div>
+              <p class="kicker">Highest-Demand Collection &middot; 6 Colours in Every Style</p>
+              <h2>Sporty Comfort Bra Range</h2>
+            </div>
+            <span class="collection-badge collection-badge--ready">&#10003; Ready Stock &middot; Single &amp; 6-Pc Box</span>
+          </div>
+
+          <div class="prod-grid-2">
+            <!-- RB-SP-01 -->
+            <article class="cat-card">
+              <div class="cat-card-media">
+                <img src="assets/images/catalogue/cat-blush-sporty.jpg" alt="Blush Sporty Wide-Strap Bra" />
+                <span class="card-code-pill">RB-SP-01</span>
+                <span class="card-price-pill">₹499</span>
+              </div>
+              <div class="cat-card-body">
+                <div class="cat-card-meta-row">
+                  <span class="cat-card-grade">Wide-Strap Comfort</span>
+                  <div class="swatch-strip" aria-label="6 shades">
+                    <span class="swatch-dot" style="background:#c9857d"></span>
+                    <span class="swatch-dot" style="background:#232022"></span>
+                    <span class="swatch-dot" style="background:#9b96a0"></span>
+                    <span class="swatch-dot" style="background:#d9b99b"></span>
+                    <span class="swatch-dot" style="background:#742336"></span>
+                    <span class="swatch-dot" style="background:#efe7dc"></span>
+                    <span class="swatch-label">6 Shades</span>
+                  </div>
+                </div>
+                <h3 class="cat-card-title">Blush Sporty Wide-Strap Bra</h3>
+                <div class="spec-lines">
+                  <div><strong>Fabric:</strong> Shree Balaji 180 GSM</div>
+                  <div><strong>Elastic:</strong> GINZA 1st-Quality</div>
+                  <div><strong>Sizes:</strong> S &ndash; XXXL (30&ndash;40&Prime;)</div>
+                  <div><strong>Straps:</strong> Wide Zero-Dig</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- RB-SP-02 -->
+            <article class="cat-card">
+              <div class="cat-card-media">
+                <img src="assets/images/catalogue/cat-black-sporty.jpg" alt="Classic Black Sporty Comfort Bra" />
+                <span class="card-code-pill">RB-SP-02</span>
+                <span class="card-price-pill">₹499</span>
+              </div>
+              <div class="cat-card-body">
+                <div class="cat-card-meta-row">
+                  <span class="cat-card-grade">Colorfast Daily</span>
+                  <div class="swatch-strip" aria-label="6 shades">
+                    <span class="swatch-dot" style="background:#232022"></span>
+                    <span class="swatch-dot" style="background:#c9857d"></span>
+                    <span class="swatch-dot" style="background:#9b96a0"></span>
+                    <span class="swatch-dot" style="background:#d9b99b"></span>
+                    <span class="swatch-dot" style="background:#742336"></span>
+                    <span class="swatch-dot" style="background:#efe7dc"></span>
+                    <span class="swatch-label">6 Shades</span>
+                  </div>
+                </div>
+                <h3 class="cat-card-title">Classic Black Sporty Comfort Bra</h3>
+                <div class="spec-lines">
+                  <div><strong>Fabric:</strong> 180 GSM Colorfast Knit</div>
+                  <div><strong>Elastic:</strong> GINZA 1st-Quality</div>
+                  <div><strong>Sizes:</strong> S &ndash; XXXL (30&ndash;40&Prime;)</div>
+                  <div><strong>Coverage:</strong> Full Everyday Wire-Free</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- RB-SP-03 -->
+            <article class="cat-card">
+              <div class="cat-card-media">
+                <img src="assets/images/catalogue/cat-lavender-sporty.jpg" alt="Lavender-Grey Side-Support Sporty Bra" />
+                <span class="card-code-pill">RB-SP-03</span>
+                <span class="card-price-pill">₹549</span>
+              </div>
+              <div class="cat-card-body">
+                <div class="cat-card-meta-row">
+                  <span class="cat-card-grade">Reinforced Side-Support</span>
+                  <div class="swatch-strip" aria-label="6 shades">
+                    <span class="swatch-dot" style="background:#9b96a0"></span>
+                    <span class="swatch-dot" style="background:#c9857d"></span>
+                    <span class="swatch-dot" style="background:#232022"></span>
+                    <span class="swatch-dot" style="background:#d9b99b"></span>
+                    <span class="swatch-dot" style="background:#742336"></span>
+                    <span class="swatch-dot" style="background:#efe7dc"></span>
+                    <span class="swatch-label">6 Shades</span>
+                  </div>
+                </div>
+                <h3 class="cat-card-title">Lavender-Grey Side-Support Bra</h3>
+                <div class="spec-lines">
+                  <div><strong>Fabric:</strong> Heavy 190 GSM Knit</div>
+                  <div><strong>Elastic:</strong> GINZA 1st-Quality</div>
+                  <div><strong>Sizes:</strong> S &ndash; XXXL (30&ndash;40&Prime;)</div>
+                  <div><strong>Support:</strong> Diagonal Side Seams</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- RB-SP-04 -->
+            <article class="cat-card">
+              <div class="cat-card-media">
+                <img src="assets/images/catalogue/cat-beige-sporty.jpg" alt="Warm Skin Side-Support Sporty Bra" />
+                <span class="card-code-pill">RB-SP-04</span>
+                <span class="card-price-pill">₹549</span>
+              </div>
+              <div class="cat-card-body">
+                <div class="cat-card-meta-row">
+                  <span class="cat-card-grade">Reinforced Side-Support</span>
+                  <div class="swatch-strip" aria-label="6 shades">
+                    <span class="swatch-dot" style="background:#d9b99b"></span>
+                    <span class="swatch-dot" style="background:#232022"></span>
+                    <span class="swatch-dot" style="background:#c9857d"></span>
+                    <span class="swatch-dot" style="background:#9b96a0"></span>
+                    <span class="swatch-dot" style="background:#742336"></span>
+                    <span class="swatch-dot" style="background:#efe7dc"></span>
+                    <span class="swatch-label">6 Shades</span>
+                  </div>
+                </div>
+                <h3 class="cat-card-title">Warm Skin Side-Support Sporty Bra</h3>
+                <div class="spec-lines">
+                  <div><strong>Fabric:</strong> Heavy 190 GSM Knit</div>
+                  <div><strong>Band:</strong> Wide Flatlocked GINZA</div>
+                  <div><strong>Sizes:</strong> S &ndash; XXXL (30&ndash;40&Prime;)</div>
+                  <div><strong>Finish:</strong> Smooth Under Kurtis</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Sporty Duo Comparison & 6-Colour Shade Legend -->
+        <article class="duo-spotlight">
+          <div class="duo-media">
+            <img src="assets/images/catalogue/cat-sporty-duo.jpg" alt="Royal Bela Sporty Comfort Bra in Warm Skin and Jet Black" />
+            <span class="card-code-pill">RB-SP-05</span>
+          </div>
+          <div class="duo-body">
+            <div class="duo-head">
+              <h3 class="duo-title">Sporty Comfort 6-Shade Assortment</h3>
+              <span class="duo-price">₹499 &ndash; ₹549 / pc</span>
+            </div>
+            <p class="duo-desc">
+              Actual flat-lay view of our high-demand <strong>Warm Skin</strong> and <strong>Jet Black</strong> Sporty bras showcasing our double-needle neckline binding, cushioned wide straps, and anti-roll GINZA 1st-quality underband. Supplied in single pieces or <strong>6-piece branded Royal Bela boxes</strong>.
+            </p>
+            <div class="shade-legend" aria-label="6 available Sporty shades">
+              <span class="shade-legend-item"><span class="swatch-dot" style="background:#c9857d"></span>Dusty Blush</span>
+              <span class="shade-legend-item"><span class="swatch-dot" style="background:#232022"></span>Jet Black</span>
+              <span class="shade-legend-item"><span class="swatch-dot" style="background:#9b96a0"></span>Lavender-Grey</span>
+              <span class="shade-legend-item"><span class="swatch-dot" style="background:#d9b99b"></span>Warm Skin</span>
+              <span class="shade-legend-item"><span class="swatch-dot" style="background:#742336"></span>Royal Maroon</span>
+              <span class="shade-legend-item"><span class="swatch-dot" style="background:#efe7dc"></span>Soft Ivory</span>
+            </div>
+            <div class="mini-pills">
+              <span class="mini-pill">Single Pc Retail</span>
+              <span class="mini-pill">6-Pc Royal Bela Box</span>
+              <span class="mini-pill">Custom S&ndash;XXXL Ratio</span>
+            </div>
+          </div>
+        </article>
       </div>
-      <p class="wash-care-strip">
-        <strong>Washing Instructions:</strong> Wash dark colours separately &middot; Avoid pressing on elastic &middot; Wash in water not to exceed 40&deg;C &middot; Tumble dry.
-      </p>
+
+      <footer class="page-footer">
+        <span><strong>Royal Bela&trade;</strong> &middot; Comfortable feelings&hellip; (Mfg. &amp; Mktd. By Dataar Enterprises)</span>
+        <span>WhatsApp Orders: <strong>+91 70384 42143</strong></span>
+      </footer>
     </section>
 
-    <section aria-labelledby="cat-factory-heading">
-      <h2 id="cat-factory-heading" class="cat-section-title">Inside the Royal Bela Stitching Unit</h2>
-      <div class="cat-factory-strip">
-        <figure>
-          <img src="assets/images/manufacturing/factory-juki-machine.jpg" alt="JUKI LZ-1286 Zig-Zag Unit" width="800" height="600" />
-          <figcaption>JUKI LZ-1286 Zig-Zag Unit</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/images/manufacturing/factory-flatlock-unit.jpg" alt="Multi-Needle Flatlock Station" width="800" height="600" />
-          <figcaption>Multi-Needle Flatlock Station</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/images/manufacturing/factory-zoje-digital.jpg" alt="ZOJE Digital Stitching Line" width="800" height="600" />
-          <figcaption>ZOJE Digital Stitching Line</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/images/manufacturing/factory-box-finishing.jpg" alt="Finishing and Royal Bela Box Packing" width="800" height="600" />
-          <figcaption>QC &amp; Royal Bela Box Packing</figcaption>
-        </figure>
-      </div>
-    </section>
+    <!-- ======================================================================
+         PAGE 3 — FLORAL PRINTED COLLECTION (BULK MTO) + SIZE CHART & ORDER DESK
+         ====================================================================== -->
+    <section class="cat-page" aria-label="Page 3: Floral Printed Collection, Size Chart and Order Desk">
+      <header class="page-header">
+        <div class="page-header-brand">
+          <img src="assets/images/royal-bela-logo.png" alt="Royal Bela Logo" />
+          <span>Product Catalogue 2026</span>
+        </div>
+        <div class="page-header-meta">
+          <strong>Floral Printed &amp; Size Guide</strong> &middot; Page 03 / 03
+        </div>
+      </header>
 
-    <footer class="cat-footer-note">
-      <span>Materials: Shree Balaji Fabrics &amp; GINZA 1st-Quality Elastics &middot; 6 Colours per Style &middot; Sporty Ready Stock &amp; Printed Bulk Made-to-Order</span>
-      <span>&copy; 2026 Royal Bela (Dataar Enterprises) &middot; Made in India</span>
-    </footer>
+      <div class="page-body">
+        <div>
+          <div class="collection-banner">
+            <div>
+              <p class="kicker">Custom Batch Range &middot; 6 Attractive Print Colours</p>
+              <h2>Floral Printed Everyday Collection</h2>
+            </div>
+            <span class="collection-badge collection-badge--mto">Made on Confirmed Bulk Orders</span>
+          </div>
+
+          <div class="prod-grid-2">
+            <!-- RB-PR-01 -->
+            <article class="cat-card">
+              <div class="cat-card-media cat-card-media--tall">
+                <img src="assets/images/catalogue/cat-cocoa-printed.jpg" alt="Cocoa Floral Printed Everyday Bra" />
+                <span class="card-code-pill">RB-PR-01</span>
+                <span class="card-price-pill">₹399</span>
+              </div>
+              <div class="cat-card-body">
+                <div class="cat-card-meta-row">
+                  <span class="cat-card-grade">Floral Printed &middot; Bulk MTO</span>
+                  <span class="status-chip status-chip--mto">6 Print Colours</span>
+                </div>
+                <h3 class="cat-card-title">Cocoa Floral Printed Everyday Bra</h3>
+                <div class="spec-lines">
+                  <div><strong>Fabric:</strong> Shree Balaji Cotton</div>
+                  <div><strong>Closure:</strong> 2-Hook Adjustable Back</div>
+                  <div><strong>Sizes:</strong> S &ndash; XXXL (30&ndash;40&Prime;)</div>
+                  <div><strong>Detail:</strong> Center Bow &amp; Sliders</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- RB-PR-02 -->
+            <article class="cat-card">
+              <div class="cat-card-media cat-card-media--tall">
+                <img src="assets/images/catalogue/cat-blue-printed.jpg" alt="Powder Blue Floral Printed Everyday Bra" />
+                <span class="card-code-pill">RB-PR-02</span>
+                <span class="card-price-pill">₹399</span>
+              </div>
+              <div class="cat-card-body">
+                <div class="cat-card-meta-row">
+                  <span class="cat-card-grade">Floral Printed &middot; Bulk MTO</span>
+                  <span class="status-chip status-chip--mto">6 Print Colours</span>
+                </div>
+                <h3 class="cat-card-title">Powder Blue Floral Printed Bra</h3>
+                <div class="spec-lines">
+                  <div><strong>Fabric:</strong> Shree Balaji Cotton</div>
+                  <div><strong>Elastic:</strong> GINZA 1st-Quality</div>
+                  <div><strong>Sizes:</strong> S &ndash; XXXL (30&ndash;40&Prime;)</div>
+                  <div><strong>Fit:</strong> Lightweight Wire-Free</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- RB-PR-03 Duo Printed Preview -->
+          <article class="duo-spotlight duo-spotlight--printed">
+            <div class="duo-media">
+              <img src="assets/images/catalogue/cat-printed-duo.jpg" alt="Cocoa Floral and Powder Blue Floral Printed Bras side by side" />
+              <span class="card-code-pill">RB-PR-03</span>
+            </div>
+            <div class="duo-body">
+              <div class="duo-head">
+                <h3 class="duo-title">Floral Printed 6-Colour Bulk Assortment</h3>
+                <span class="duo-price">₹399 / pc*</span>
+              </div>
+              <p class="duo-desc">
+                Finished side-by-side preview of our <strong>Cocoa Floral</strong> and <strong>Powder Blue Floral</strong> styles featuring color-matched adjustable straps, dainty center bow trim, and 3-column hook-and-eye closure. Stitched specifically against confirmed wholesale/bulk orders across <strong>6 print shades</strong>.
+              </p>
+              <div class="mini-pills">
+                <span class="mini-pill">6 Floral Print Colours</span>
+                <span class="mini-pill">GINZA 1st-Quality Straps</span>
+                <span class="mini-pill">Special Wholesale Bulk Pricing*</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Official Size Chart & Wash Care -->
+        <div class="size-care-box">
+          <div class="size-care-head">
+            <h3>Official Royal Bela Size Chart (S &ndash; XXXL)</h3>
+            <span>Same Graded Fit Across All Styles</span>
+          </div>
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th scope="col">SIZE</th>
+                <th scope="col">S</th>
+                <th scope="col">M</th>
+                <th scope="col">L</th>
+                <th scope="col">XL</th>
+                <th scope="col">XXL</th>
+                <th scope="col">XXXL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">CM</th>
+                <td>75</td>
+                <td>80</td>
+                <td>85</td>
+                <td>90</td>
+                <td>95</td>
+                <td>100</td>
+              </tr>
+              <tr>
+                <th scope="row">INCH</th>
+                <td><strong>30&Prime;</strong></td>
+                <td><strong>32&Prime;</strong></td>
+                <td><strong>34&Prime;</strong></td>
+                <td><strong>36&Prime;</strong></td>
+                <td><strong>38&Prime;</strong></td>
+                <td><strong>40&Prime;</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="wash-line">
+            <strong>Washing Instructions:</strong> Wash dark colours separately &middot; Avoid pressing on elastic &middot; Wash in water not to exceed 40&deg;C &middot; Tumble dry.
+          </p>
+        </div>
+
+        <!-- Direct Order & Wholesale Desk -->
+        <div class="order-desk-card">
+          <div class="order-desk-left">
+            <h3>Direct Factory Orders &amp; Wholesale Enquiries</h3>
+            <p>
+              Send your required style codes (e.g. <strong>RB-SP-01, RB-SP-03, RB-PR-01</strong>), sizes, and box quantities directly on WhatsApp for quick stock confirmation and wholesale rate sheets.
+            </p>
+            <div class="order-tiers">
+              <span class="order-tier-pill">Retail Single / 3-Pack</span>
+              <span class="order-tier-pill">6-Pc Branded Box</span>
+              <span class="order-tier-pill">Wholesale Bulk Lots</span>
+            </div>
+          </div>
+          <div class="order-desk-right">
+            <a
+              href="https://wa.me/917038442143?text=Hello%20Royal%20Bela%2C%20I%20am%20enquiring%20from%20your%202026%20Product%20Catalogue."
+              class="wa-order-cta"
+            >
+              WhatsApp: +91 70384 42143
+            </a>
+            <div class="desk-line"><strong>Email:</strong> <a href="mailto:rrroyalbela1137@gmail.com">rrroyalbela1137@gmail.com</a></div>
+            <div class="desk-line"><strong>Mfg. By:</strong> Dataar Enterprises, Shree Samarth Complex B-208, Adiwali, Kalyan - 421306</div>
+            <div class="desk-line"><strong>MSME Reg.:</strong> UDYAM-MH-33-0873021 &middot; Made in India</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <span><strong>Royal Bela&trade;</strong> &middot; Official 2026 Product Catalogue &middot; All prices in INR (₹)</span>
+        <span>&copy; 2026 Dataar Enterprises &middot; Page 03 / 03</span>
+      </footer>
+    </section>
   </main>
-
-  <script src="js/products.js"></script>
-  <script>
-    (function () {
-      const grid = document.getElementById("catalogue-product-grid");
-      const list = Array.isArray(window.ROYAL_BELA_PRODUCTS) ? window.ROYAL_BELA_PRODUCTS : [];
-      if (grid) {
-        list.forEach(function (item) {
-          const card = document.createElement("article");
-          card.className = "cat-product-card";
-          card.innerHTML =
-            '<img src="' + item.image + '" alt="' + item.alt + '" width="800" height="600" />' +
-            '<div class="cat-product-body">' +
-            '<p class="cat-product-grade">' + item.grade + " &middot; " + item.shadeName + "</p>" +
-            '<div class="cat-product-head"><h3>' + item.name + '</h3><span class="cat-product-price">' + item.priceFormatted + "</span></div>" +
-            '<div class="cat-product-specs">' +
-            "<div><strong>Fabric:</strong> " + item.specs.fabric + "</div>" +
-            "<div><strong>Support:</strong> " + item.specs.support + "</div>" +
-            "<div><strong>Sizes:</strong> " + item.sizeSummary + "</div>" +
-            "<div><strong>Packing:</strong> " + item.specs.packing + "</div>" +
-            "</div>" +
-            "</div>";
-          grid.appendChild(card);
-        });
-      }
-      const printBtn = document.getElementById("print-catalogue-btn");
-      if (printBtn) {
-        printBtn.addEventListener("click", function () {
-          window.print();
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
